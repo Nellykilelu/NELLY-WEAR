@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | Nelly Wear</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #faf8f4;
+    color: #222;
+}
+
+header {
+    background: #171717;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.logo {
+    color: #d8b77a;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #d8b77a;
+}
+
+.page-heading {
+    text-align: center;
+    padding: 60px 20px 25px;
+}
+
+.small-title {
+    color: #9b7540;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.page-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.page-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+.category-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 20px 35px;
+}
+
+.category-navigation a {
+    padding: 11px 22px;
+    background: white;
+    color: #222;
+    border: 1px solid #d8b77a;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 12px;
+}
+
+.category-navigation a:hover,
+.category-navigation a.active {
+    background: #171717;
+    color: #d8b77a;
+}
+
+.products {
+    padding: 15px 7% 75px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 28px;
+}
+
+.product {
+    background: white;
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    transition: transform 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+}
+
+.product img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.product-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.description {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 42px;
+    margin-bottom: 12px;
+}
+
+.price {
+    color: #9b7540;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.product-info button,
+.product-info a {
+    display: inline-block;
+    background: #171717;
+    color: white;
+    padding: 12px 23px;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.product-info button:hover,
+.product-info a:hover {
+    background: #9b7540;
+}
+
+.empty-message {
+    display: none;
+    text-align: center;
+    padding: 45px 20px 70px;
+    color: #777;
+}
+
+footer {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+    font-size: 12px;
+    line-height: 2;
+}
+
+footer span {
+    color: #d8b77a;
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .page-heading h1 {
+        font-size: 31px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">NELLY WEAR</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Sign In</a>
+        <a href="signup.html">Create Account</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<section class="page-heading">
+    <div class="small-title">NELLY WEAR COLLECTION</div>
+    <h1 id="pageTitle">Our Collection</h1>
+    <p id="pageDescription">
+        Discover stylish pieces made to express your personality.
+    </p>
+</section>
+
+<div class="category-navigation">
+    <a href="shop.html" data-filter="all">All Products</a>
+    <a href="shop.html?category=women" data-filter="women">Women's Wear</a>
+    <a href="shop.html?category=men" data-filter="men">Men's Wear</a>
+    <a href="shop.html?category=accessories" data-filter="accessories">Accessories</a>
+</div>
+
+<section class="products">
+
+    <!-- WOMEN'S WEAR -->
+
+    <div class="product" data-category="women">
+        <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600"
+             alt="Elegant women's dress">
+        <div class="product-info">
+            <h3>Elegant Women's Dress</h3>
+            <p class="description">An elegant dress for everyday style and special occasions.</p>
+            <p class="price">KSh 2,500</p>
+            <a href="dress.html">View Details</a>
+        </div>
+    </div>
+
+    <div class="product" data-category="women">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600"
+             alt="Women's fashionable outfit">
+        <div class="product-info">
+            <h3>Ladies Fashion Outfit</h3>
+            <p class="description">A beautiful modern outfit for a confident look.</p>
+            <p class="price">KSh 2,800</p>
+            <button onclick="addToCart('Ladies Fashion Outfit', 2800)">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- MEN'S WEAR -->
+
+    <div class="product" data-category="men">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
+             alt="Classic casual T-shirt">
+        <div class="product-info">
+            <h3>Classic Casual T-Shirt</h3>
+            <p class="description">A comfortable T-shirt for relaxed everyday wear.</p>
+            <p class="price">KSh 1,200</p>
+            <a href="tshirt.html">View Details</a>
+        </div>
+    </div>
+
+    <div class="product" data-category="men">
+        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"
+             alt="Classic blue jeans">
+        <div class="product-info">
+            <h3>Classic Blue Jeans</h3>
+            <p class="description">Versatile jeans for casual and smart-casual outfits.</p>
+            <p class="price">KSh 2,000</p>
+            <a href="jeans.html">View Details</a>
+        </div>
+    </div>
+
+    <div class="product" data-category="men">
+        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600"
+             alt="Stylish jacket">
+        <div class="product-info">
+            <h3>Stylish Jacket</h3>
+            <p class="description">A fashionable jacket for a smart modern appearance.</p>
+            <p class="price">KSh 3,500</p>
+            <a href="jacket.html">View Details</a>
+        </div>
+    </div>
+
+    <!-- ACCESSORIES -->
+
+    <div class="product" data-category="accessories">
+        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600"
+             alt="Fashion necklace">
+        <div class="product-info">
+            <h3>African Style Necklace</h3>
+            <p class="description">A beautiful statement necklace to complete your outfit.</p>
+            <p class="price">KSh 850</p>
+            <button onclick="addToCart('African Style Necklace', 850)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="product" data-category="accessories">
+        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"
+             alt="Elegant fashion handbag">
+        <div class="product-info">
+            <h3>Elegant Fashion Handbag</h3>
+            <p class="description">A stylish handbag for everyday use and special occasions.</p>
+            <p class="price">KSh 2,200</p>
+            <button onclick="addToCart('Elegant Fashion Handbag', 2200)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="product" data-category="accessories">
+        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600"
+             alt="Fashion earrings">
+        <div class="product-info">
+            <h3>Fashion Earrings</h3>
+            <p class="description">Beautiful earrings to add a special touch to your look.</p>
+            <p class="price">KSh 650</p>
+            <button onclick="addToCart('Fashion Earrings', 650)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="product" data-category="accessories">
+        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600"
+             alt="Fashion bracelets">
+        <div class="product-info">
+            <h3>Beaded Fashion Bracelet</h3>
+            <p class="description">A colourful bracelet inspired by African jewellery styles.</p>
+            <p class="price">KSh 500</p>
+            <button onclick="addToCart('Beaded Fashion Bracelet', 500)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="product" data-category="accessories">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"
+             alt="Classic wristwatch">
+        <div class="product-info">
+            <h3>Classic Wristwatch</h3>
+            <p class="description">A timeless accessory for a polished appearance.</p>
+            <p class="price">KSh 1,500</p>
+            <button onclick="addToCart('Classic Wristwatch', 1500)">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="product" data-category="accessories">
+        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600"
+             alt="Fashion sunglasses">
+        <div class="product-info">
+            <h3>Stylish Sunglasses</h3>
+            <p class="description">Fashionable sunglasses to complete your everyday style.</p>
+            <p class="price">KSh 1,000</p>
+            <button onclick="addToCart('Stylish Sunglasses', 1000)">Add to Cart</button>
+        </div>
+    </div>
+
+</section>
+
+<div class="empty-message" id="emptyMessage">
+    <h2>No products found</h2>
+    <p>Please explore another collection.</p>
+</div>
+
+<footer>
+    <p>&copy; 2026 Nelly Wear. All Rights Reserved.</p>
+    <p><span>Style That Speaks For You</span> | Nakuru, Kenya</p>
+</footer>
+
+<script>
+/* CATEGORY FILTERING */
+
+const parameters = new URLSearchParams(window.location.search);
+const selectedCategory = parameters.get("category") || "all";
+
+const products = document.querySelectorAll(".product");
+const filterLinks = document.querySelectorAll(".category-navigation a");
+
+const pageTitle = document.getElementById("pageTitle");
+const pageDescription = document.getElementById("pageDescription");
+const emptyMessage = document.getElementById("emptyMessage");
+
+const categoryDetails = {
+    all: {
+        title: "Our Collection",
+        description: "Discover stylish pieces made to express your personality."
+    },
+    women: {
+        title: "Women's Wear",
+        description: "Explore elegant dresses and fashionable outfits."
+    },
+    men: {
+        title: "Men's Wear",
+        description: "Discover stylish clothing for modern men."
+    },
+    accessories: {
+        title: "Fashion Accessories",
+        description: "Complete your look with beautiful finishing touches."
+    }
+};
+
+const details = categoryDetails[selectedCategory] || categoryDetails.all;
+
+pageTitle.textContent = details.title;
+pageDescription.textContent = details.description;
+
+let visibleProducts = 0;
+
+products.forEach(product => {
+    if (
+        selectedCategory === "all" ||
+        product.dataset.category === selectedCategory
+    ) {
+        product.style.display = "block";
+        visibleProducts++;
+    } else {
+        product.style.display = "none";
+    }
+});
+
+emptyMessage.style.display = visibleProducts === 0 ? "block" : "none";
+
+filterLinks.forEach(link => {
+    if (link.dataset.filter === selectedCategory) {
+        link.classList.add("active");
+    }
+});
+
+/* ADD TO CART */
+
+function addToCart(name, price) {
+    let cart = [];
+
+    try {
+        cart = JSON.parse(localStorage.getItem("nellyCart")) || [];
+
+        if (!Array.isArray(cart)) {
+            cart = [];
+        }
+    } catch (error) {
+        cart = [];
+    }
+
+    const existingProduct = cart.find(item =>
+        item.name === name && item.size === "One Size"
+    );
+
+    if (existingProduct) {
+        existingProduct.quantity += 1;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            size: "One Size",
+            quantity: 1
+        });
+    }
+
+    localStorage.setItem("nellyCart", JSON.stringify(cart));
+
+    alert(name + " has been added to your cart!");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Nelly Wear</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #faf8f4;
+            color: #222;
+        }
+
+        header {
+            background: #171717;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #d8b77a;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .heading {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .checkout-container {
+            max-width: 950px;
+            margin: 0 auto 70px;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 90px;
+            resize: vertical;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-total {
+            text-align: right;
+            font-size: 21px;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #9b7540;
+        }
+
+        .payment-option {
+            background: #faf8f4;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .payment-option input {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .payment-option label {
+            display: inline;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 16px;
+            background: #171717;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #9b7540;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .empty-message a {
+            color: #9b7540;
+        }
+
+        footer {
+            background: #171717;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                justify-content: center;
+            }
+
+            .checkout-container {
+                margin: 0 12px 40px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">NELLY WEAR</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<section class="heading">
+    <h1>Checkout</h1>
+    <p>Complete your order and delivery information.</p>
+</section>
+
+<main class="checkout-container" id="checkout-container">
+
+    <div class="section">
+        <h2>Order Summary</h2>
+        <div id="order-items"></div>
+        <div class="order-total">
+            Total: KSh <span id="order-total">0</span>
+        </div>
+    </div>
+
+    <form id="checkout-form">
+
+        <div class="section">
+            <h2>Customer Information</h2>
+
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname"
+                   placeholder="Enter your full name" required>
+
+            <label for="phone">M-Pesa Phone Number</label>
+            <input type="tel" id="phone"
+                   placeholder="07XXXXXXXX or 2547XXXXXXXX"
+                   pattern="(07|01)[0-9]{8}|254(7|1)[0-9]{8}"
+                   required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email address" required>
+
+            <label for="location">Delivery Location</label>
+            <textarea id="location"
+                      placeholder="Enter your town, estate and delivery details"
+                      required></textarea>
+        </div>
+
+        <div class="section">
+            <h2>Payment Method</h2>
+
+            <div class="payment-option">
+                <input type="radio" id="mpesa"
+                       name="payment" value="M-Pesa" checked>
+                <label for="mpesa">M-Pesa</label>
+                <p>Pay conveniently using M-Pesa.</p>
+            </div>
+        </div>
+
+        <button type="submit">CONTINUE TO PAYMENT</button>
+
+    </form>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Nelly Wear. All Rights Reserved.</p>
+    <p>Nakuru, Kenya</p>
+</footer>
+
+<script>
+
+    const cart = JSON.parse(localStorage.getItem("nellyCart")) || [];
+
+    const orderItems = document.getElementById("order-items");
+    const orderTotal = document.getElementById("order-total");
+
+    let total = 0;
+
+    if (cart.length === 0) {
+
+        document.getElementById("checkout-container").innerHTML = `
+            <div class="empty-message">
+                <h2>Your cart is empty!</h2>
+                <p>Please add products before checking out.</p>
+                <br>
+                <a href="shop.html">Continue Shopping</a>
+            </div>
+        `;
+
+    } else {
+
+        cart.forEach(function(item) {
+
+            const subtotal = item.price * item.quantity;
+            total += subtotal;
+
+            orderItems.innerHTML += `
+                <div class="order-item">
+                    <div>
+                        <strong>${item.product}</strong>
+                        <p>Size: ${item.size}</p>
+                        <p>Quantity: ${item.quantity}</p>
+                    </div>
+
+                    <strong>KSh ${subtotal.toLocaleString()}</strong>
+                </div>
+            `;
+        });
+
+        orderTotal.textContent = total.toLocaleString();
+    }
+
+    document.getElementById("checkout-form").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        if (cart.length === 0) {
+            alert("Your shopping cart is empty.");
+            return;
+        }
+
+        const checkoutDetails = {
+            fullname: document.getElementById("fullname").value.trim(),
+            phone: document.getElementById("phone").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            location: document.getElementById("location").value.trim(),
+            payment: "M-Pesa",
+            total: total
+        };
+
+        localStorage.setItem(
+            "nellyCheckout",
+            JSON.stringify(checkoutDetails)
+        );
+
+        window.location.href = "payment.html";
+
+    });
+
+</script>
+
+</body>
+</html>

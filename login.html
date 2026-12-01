@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Nelly Wear</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #faf8f4;
+            color: #222;
+        }
+
+        /* HEADER */
+        header {
+            background: #171717;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .logo {
+            color: #d8b77a;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #d8b77a;
+        }
+
+        /* PAGE INTRODUCTION */
+        .heading {
+            text-align: center;
+            padding: 45px 20px 15px;
+        }
+
+        .heading h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .gold-line {
+            width: 55px;
+            height: 3px;
+            background: #d8b77a;
+            margin: 18px auto;
+        }
+
+        /* MAIN LOGIN LAYOUT */
+        .login-container {
+            max-width: 1000px;
+            min-height: 480px;
+            margin: 25px auto 65px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* WELCOME PANEL */
+        .welcome-panel {
+            background:
+                linear-gradient(rgba(23,23,23,0.72),
+                                rgba(23,23,23,0.72)),
+                url('images/login-fashion.jpg');
+
+            background-color: #29201c;
+            background-size: cover;
+            background-position: center;
+            color: white;
+            border-radius: 8px;
+            padding: 45px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-panel::after {
+            content: "NW";
+            position: absolute;
+            right: -15px;
+            bottom: -35px;
+            font-family: Georgia, serif;
+            font-size: 160px;
+            font-style: italic;
+            color: rgba(216,183,122,0.12);
+        }
+
+        .welcome-panel .small-title {
+            color: #d8b77a;
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: bold;
+            margin-bottom: 22px;
+        }
+
+        .welcome-panel h2 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        .welcome-panel h2 span {
+            color: #d8b77a;
+            font-style: italic;
+        }
+
+        .welcome-panel p {
+            color: #eee;
+            line-height: 1.8;
+            font-size: 14px;
+            max-width: 320px;
+        }
+
+        .welcome-panel .location {
+            color: #d8b77a;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-top: 45px;
+        }
+
+        /* LOGIN FORM */
+        .login-card {
+            background: white;
+            padding: 42px 38px;
+            border-radius: 8px;
+            box-shadow: 0 3px 18px rgba(0,0,0,0.07);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-card .welcome-text {
+            color: #9b7540;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .login-card h2 {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .login-card .description {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 8px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #b08b51;
+            box-shadow: 0 0 0 3px rgba(216,183,122,0.15);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: #171717;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #9b7540;
+            transform: translateY(-2px);
+        }
+
+        .switch-page {
+            text-align: center;
+            margin-top: 23px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .switch-page a {
+            color: #9b7540;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .switch-page a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #555;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            color: #9b7540;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #171717;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* MOBILE VIEW */
+        @media(max-width: 750px) {
+            header {
+                justify-content: center;
+            }
+
+            .login-container {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                min-height: 320px;
+            }
+
+            .welcome-panel h2 {
+                font-size: 34px;
+            }
+
+            .login-card {
+                padding: 32px 25px;
+            }
+
+            .heading h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">NELLY WEAR</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Sign In</a>
+        <a href="signup.html">Create Account</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<section class="heading">
+    <h1>Sign In</h1>
+    <p>Welcome back to Nelly Wear. Your style journey continues here.</p>
+    <div class="gold-line"></div>
+</section>
+
+<main class="login-container">
+
+    <section class="welcome-panel">
+
+        <p class="small-title">WELCOME TO NELLY WEAR</p>
+
+        <h2>
+            Discover your<br>
+            <span>own style.</span>
+        </h2>
+
+        <p>
+            Fashion is a reflection of who you are.
+            Find pieces that inspire confidence,
+            celebrate individuality and make every
+            moment stylish.
+        </p>
+
+        <p class="location">NAKURU, KENYA</p>
+
+    </section>
+
+
+    <section class="login-card">
+
+        <p class="welcome-text">YOUR ACCOUNT</p>
+
+        <h2>Welcome Back!</h2>
+
+        <p class="description">
+            Sign in to your account to explore our collection
+            and continue shopping with Nelly Wear.
+        </p>
+
+        <form action="login.php" method="POST">
+
+            <label for="loginEmail">Email Address</label>
+            <input
+                type="email"
+                id="loginEmail"
+                name="email"
+                placeholder="Enter your email address"
+                autocomplete="email"
+                required
+            >
+
+            <label for="loginPassword">Password</label>
+            <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">SIGN IN TO YOUR ACCOUNT →</button>
+
+        </form>
+
+        <p class="switch-page">
+            Don't have an account?
+            <a href="signup.html">Create Account</a>
+        </p>
+
+        <a href="index.html" class="back-home">← Back to Home</a>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Nelly Wear. All Rights Reserved.</p>
+    <p>Nakuru, Kenya</p>
+</footer>
+
+</body>
+</html>

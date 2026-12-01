@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Nelly Wear</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #faf8f4; color: #222; }
+        header {
+            background: #171717; padding: 22px 7%;
+            display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 18px;
+        }
+        .logo { color: #d8b77a; font-size: 25px; font-weight: bold; text-decoration: none; letter-spacing: 2px; }
+        nav { display: flex; gap: 18px; flex-wrap: wrap; }
+        nav a { color: white; text-decoration: none; font-size: 14px; }
+        nav a:hover { color: #d8b77a; }
+        .heading { text-align: center; padding: 60px 20px 30px; }
+        .heading h1 { font-size: 38px; margin-bottom: 12px; }
+        .heading p { color: #777; }
+        .contact-container {
+            max-width: 1000px; margin: 20px auto 70px; padding: 20px;
+            display: grid; grid-template-columns: 1fr 1.2fr; gap: 35px;
+        }
+        .contact-info, .contact-form {
+            background: white; padding: 30px; border-radius: 8px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+        .contact-info h2, .contact-form h2 { margin-bottom: 20px; }
+        .contact-info p { margin-bottom: 20px; color: #666; line-height: 1.6; }
+        .contact-info strong { color: #222; }
+        label { display: block; margin: 15px 0 8px; font-weight: bold; }
+        input, textarea {
+            width: 100%; padding: 12px; border: 1px solid #ccc;
+            border-radius: 4px; font-family: Arial, sans-serif;
+        }
+        textarea { height: 130px; resize: vertical; }
+        button {
+            margin-top: 18px; padding: 14px 25px;
+            background: #171717; color: white; border: none;
+            border-radius: 4px; cursor: pointer; font-weight: bold;
+        }
+        button:hover { background: #9b7540; }
+        footer { background: #171717; color: white; text-align: center; padding: 25px; }
+        @media(max-width: 700px) {
+            .contact-container { grid-template-columns: 1fr; }
+            header { justify-content: center; }
+            .heading h1 { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">NELLY WEAR</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Sign In</a>
+        <a href="signup.html">Create Account</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<section class="heading">
+    <h1>Contact Us</h1>
+    <p>We would love to hear from you. Get in touch with Nelly Wear.</p>
+</section>
+
+<main class="contact-container">
+
+    <section class="contact-info">
+        <h2>Get In Touch</h2>
+        <p><strong>Business:</strong><br>Nelly Wear</p>
+        <p><strong>Location:</strong><br>Nakuru, Kenya</p>
+        <p><strong>Email:</strong><br>info@nellywear.com</p>
+        <p>Have a question about our products or your order? Send us a message.</p>
+    </section>
+
+    <section class="contact-form">
+        <h2>Send Us a Message</h2>
+
+        <form action="mailto:info@nellywear.com" method="post" enctype="text/plain">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="Name" placeholder="Enter your name" required>
+
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="Email" placeholder="Enter your email" required>
+
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="Subject" placeholder="Enter the subject" required>
+
+            <label for="message">Your Message</label>
+            <textarea id="message" name="Message" placeholder="Write your message here..." required></textarea>
+
+            <button type="submit">SEND MESSAGE</button>
+        </form>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Nelly Wear. All Rights Reserved.</p>
+    <p>Nakuru, Kenya</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | Nelly Wear</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #faf8f4;
+            color: #222;
+        }
+
+        header {
+            background: #171717;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #d8b77a;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .heading {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .payment-container {
+            max-width: 600px;
+            margin: 0 auto 70px;
+            padding: 35px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .mpesa-logo {
+            background: #087b45;
+            color: white;
+            padding: 18px;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .details {
+            background: #faf8f4;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .details p {
+            margin: 12px 0;
+        }
+
+        .amount {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            margin: 20px 0;
+        }
+
+        .amount h2 {
+            color: #087b45;
+            font-size: 32px;
+            margin-top: 10px;
+        }
+
+        .notice {
+            background: #fff7e8;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: #087b45;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        button:hover {
+            background: #065d34;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #9b7540;
+            text-decoration: none;
+        }
+
+        footer {
+            background: #171717;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                justify-content: center;
+            }
+
+            .payment-container {
+                margin: 0 12px 40px;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">NELLY WEAR</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<section class="heading">
+    <h1>Secure Payment</h1>
+    <p>Complete your Nelly Wear order.</p>
+</section>
+
+<main class="payment-container">
+
+    <div class="mpesa-logo">
+        M-PESA PAYMENT
+    </div>
+
+    <div class="details">
+        <h3>Customer Details</h3>
+
+        <p><strong>Name:</strong> <span id="customer-name"></span></p>
+
+        <p><strong>Phone:</strong> <span id="customer-phone"></span></p>
+
+        <p><strong>Email:</strong> <span id="customer-email"></span></p>
+    </div>
+
+    <div class="amount">
+        <p>Total Amount to Pay</p>
+        <h2>KSh <span id="payment-total">0</span></h2>
+    </div>
+
+    <div class="notice">
+        <strong>How M-Pesa payment works</strong>
+        <p>
+            Once payment integration is activated, you will receive
+            an M-Pesa payment request on your phone.
+            Enter your M-Pesa PIN to authorize the payment.
+        </p>
+    </div>
+
+    <button type="button" id="pay-button">
+        PAY WITH M-PESA
+    </button>
+
+    <a href="checkout.html" class="back-link">
+        Back to Checkout
+    </a>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Nelly Wear. All Rights Reserved.</p>
+    <p>Nakuru, Kenya</p>
+</footer>
+
+<script>
+
+    const checkout = JSON.parse(
+        localStorage.getItem("nellyCheckout")
+    );
+
+    const cart = JSON.parse(
+        localStorage.getItem("nellyCart")
+    ) || [];
+
+    if (!checkout || cart.length === 0) {
+
+        alert("Please complete your checkout first.");
+        window.location.href = "shop.html";
+
+    } else {
+
+        document.getElementById("customer-name").textContent =
+            checkout.fullname;
+
+        document.getElementById("customer-phone").textContent =
+            checkout.phone;
+
+        document.getElementById("customer-email").textContent =
+            checkout.email;
+
+        document.getElementById("payment-total").textContent =
+            Number(checkout.total).toLocaleString();
+
+    }
+
+    document.getElementById("pay-button").addEventListener("click", function() {
+
+        alert(
+            "Your order details are ready. M-Pesa payment processing " +
+            "has not yet been connected. We will connect the Daraja API next."
+        );
+
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories | Nelly Wear</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #faf8f4;
+            color: #222;
+        }
+
+        header {
+            background: #171717;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .logo {
+            color: #d8b77a;
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d8b77a;
+        }
+
+        .heading {
+            text-align: center;
+            padding: 70px 20px 35px;
+        }
+
+        .heading .small-title {
+            color: #9b7540;
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .heading p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .categories {
+            padding: 25px 7% 85px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .category {
+            background: white;
+            text-align: center;
+            padding-bottom: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .category:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+        }
+
+        .image-container {
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .category img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .category:hover img {
+            transform: scale(1.06);
+        }
+
+        .category h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin: 24px 10px 12px;
+        }
+
+        .category p {
+            color: #777;
+            padding: 0 22px;
+            line-height: 1.8;
+            font-size: 13px;
+            min-height: 48px;
+        }
+
+        .category a {
+            display: inline-block;
+            margin-top: 23px;
+            background: #171717;
+            color: white;
+            padding: 13px 28px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .category a:hover {
+            background: #9b7540;
+        }
+
+        .bottom-message {
+            text-align: center;
+            padding: 0 20px 65px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        footer {
+            background: #171717;
+            color: white;
+            text-align: center;
+            padding: 28px 15px;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        footer span {
+            color: #d8b77a;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .heading h1 {
+                font-size: 32px;
+            }
+
+            .image-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">NELLY WEAR</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Sign In</a>
+        <a href="signup.html">Create Account</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<section class="heading">
+    <div class="small-title">Discover Your Style</div>
+    <h1>Explore Our Categories</h1>
+    <p>Fashion inspired by African beauty, culture and modern elegance.</p>
+</section>
+
+<section class="categories">
+
+    <!-- WOMEN'S WEAR -->
+    <div class="category">
+        <div class="image-container">
+            <img
+                src="https://africart.s3.us-east-1.amazonaws.com/products/01KKGJQ7QN7NV3XH9W88M36PWB.jpg"
+                alt="African woman wearing a colourful Ankara dress">
+        </div>
+
+        <h2>Women's Wear</h2>
+
+        <p>
+            Explore beautiful dresses, tops, skirts and modern outfits
+            designed to make every woman feel confident.
+        </p>
+
+        <a href="shop.html?category=women">EXPLORE COLLECTION</a>
+    </div>
+
+    <!-- MEN'S WEAR -->
+    <div class="category">
+        <div class="image-container">
+            <img
+                src="https://flexiafrica.com/cdn/shop/collections/mens-streetwear-912993.png?v=1763957565&width=3840"
+                alt="Man wearing modern African print streetwear">
+        </div>
+
+        <h2>Men's Wear</h2>
+
+        <p>
+            Discover stylish shirts, trousers, jackets and contemporary
+            African-inspired outfits for men.
+        </p>
+
+        <a href="shop.html?category=men">EXPLORE COLLECTION</a>
+    </div>
+
+    <!-- ACCESSORIES -->
+    <div class="category">
+        <div class="image-container">
+            <img
+                src="https://www.luangisa.com/cdn/shop/products/Karungi-Leather-Bag-Model-02-Full-View_700x700.jpg?v=1696793225"
+                alt="African-inspired beaded handbag and accessories">
+        </div>
+
+        <h2>Accessories</h2>
+
+        <p>
+            Complete your look with beautiful handbags, jewellery,
+            beaded accessories and fashionable finishing touches.
+        </p>
+
+        <a href="shop.html?category=accessories">EXPLORE COLLECTION</a>
+    </div>
+
+</section>
+
+<div class="bottom-message">
+    <p>At Nelly Wear, every outfit tells a story. Find yours today.</p>
+</div>
+
+<footer>
+    <p>&copy; 2026 Nelly Wear. All Rights Reserved.</p>
+    <p><span>Style That Speaks For You</span> | Nakuru, Kenya</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Blue Jeans | Nelly Wear</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #222;
+            background: #f8f6f2;
+        }
+
+        header {
+            background: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #222;
+        }
+
+        .logo { font-size: 24px; font-weight: bold; letter-spacing: 2px; }
+
+        .product {
+            max-width: 950px;
+            margin: 60px auto;
+            padding: 25px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .details { padding: 25px 10px; }
+
+        .details h1 { margin: 18px 0; }
+
+        .price {
+            color: #98734e;
+            font-size: 25px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background: #222;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover { background: #98734e; }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #98734e;
+            text-decoration: none;
+        }
+
+        @media(max-width: 650px) {
+            .product { grid-template-columns: 1fr; margin: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">NELLY WEAR</a>
+    <a href="shop.html">Continue Shopping</a>
+</header>
+
+<div class="product">
+
+    <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=800"
+         alt="Classic Blue Jeans">
+
+    <div class="details">
+        <p>DENIM COLLECTION</p>
+
+        <h1>Classic Blue Jeans</h1>
+
+        <p class="price">KSh 2,000</p>
+
+        <p>
+            Stylish classic blue jeans designed for comfort
+            and everyday fashion. Perfect for casual outfits.
+        </p>
+
+        <form action="cart.php" method="GET">
+            <label for="size">Select Size</label>
+            <select id="size" name="size" required>
+                <option value="">Choose Size</option>
+                <option>28</option>
+                <option>30</option>
+                <option>32</option>
+                <option>34</option>
+                <option>36</option>
+            </select>
+
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" name="quantity"
+                   value="1" min="1" required>
+
+            <input type="hidden" name="product" value="Classic Blue Jeans">
+
+            <button type="submit">ADD TO CART</button>
+        </form>
+
+        <a href="shop.html" class="back">← Back to Shop</a>
+    </div>
+
+</div>
+<script src="cart.js"></script>
+
+</body>
+</html>

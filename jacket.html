@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylish Jacket | Nelly Wear</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #faf8f4; color: #222; }
+        header {
+            background: #171717; padding: 22px 7%;
+            display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 18px;
+        }
+        .logo { color: #d8b77a; font-size: 25px; font-weight: bold; text-decoration: none; letter-spacing: 2px; }
+        nav { display: flex; gap: 18px; flex-wrap: wrap; }
+        nav a { color: white; text-decoration: none; font-size: 14px; }
+        nav a:hover { color: #d8b77a; }
+        .product-container {
+            max-width: 1000px; margin: 60px auto; padding: 20px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 45px;
+            align-items: center;
+        }
+        .product-container img { width: 100%; height: 480px; object-fit: cover; border-radius: 8px; }
+        .product-info h1 { font-size: 32px; margin-bottom: 15px; }
+        .price { color: #9b7540; font-size: 24px; font-weight: bold; margin-bottom: 20px; }
+        .description { color: #666; line-height: 1.7; margin-bottom: 25px; }
+        label { display: block; margin: 15px 0 8px; font-weight: bold; }
+        select, input {
+            width: 100%; padding: 12px; border: 1px solid #ccc;
+            border-radius: 4px; background: white;
+        }
+        button {
+            width: 100%; margin-top: 25px; padding: 15px;
+            background: #171717; color: white; border: none;
+            border-radius: 4px; cursor: pointer; font-weight: bold;
+        }
+        button:hover { background: #9b7540; }
+        .back-link { display: inline-block; margin-top: 20px; color: #805d32; }
+        footer { background: #171717; color: white; text-align: center; padding: 25px; }
+        @media(max-width: 700px) {
+            .product-container { grid-template-columns: 1fr; margin: 25px auto; }
+            .product-container img { height: 350px; }
+            header { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">NELLY WEAR</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Sign In</a>
+        <a href="signup.html">Create Account</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<main class="product-container">
+    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=900"
+         alt="Stylish jacket">
+
+    <section class="product-info">
+        <h1>Stylish Jacket</h1>
+        <p class="price">KSh 3,500</p>
+
+        <p class="description">
+            Complete your look with this stylish jacket.
+            A versatile wardrobe piece for casual outings and everyday fashion.
+        </p>
+
+        <form action="cart.php" method="GET">
+            <input type="hidden" name="product" value="Stylish Jacket">
+
+            <label for="size">Choose Size</label>
+            <select id="size" name="size" required>
+                <option value="">Select your size</option>
+                <option value="Small">Small</option>
+                <option value="Medium">Medium</option>
+                <option value="Large">Large</option>
+                <option value="XL">XL</option>
+            </select>
+
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" name="quantity" value="1" min="1" required>
+
+            <button type="submit">ADD TO CART</button>
+        </form>
+
+        <a href="shop.html" class="back-link">← Continue Shopping</a>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Nelly Wear. All Rights Reserved.</p>
+    <p>Nakuru, Kenya</p>
+</footer>
+
+<script src="cart.js"></script>
+</body>
+</html>

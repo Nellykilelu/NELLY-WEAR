@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Nelly Wear</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #faf7f2;
+            color: #25201e;
+        }
+
+        /* HEADER */
+        header {
+            background: #171515;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #d8b77a;
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #d8b77a;
+        }
+
+        /* SIGNUP AREA */
+        .signup-container {
+            min-height: 720px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 7%;
+        }
+
+        .signup-wrapper {
+            width: 100%;
+            max-width: 1080px;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.09);
+        }
+
+        /* WELCOME PANEL */
+        .welcome-panel {
+            background: linear-gradient(
+                145deg,
+                rgba(35, 20, 24, 0.96),
+                rgba(117, 72, 79, 0.93),
+                rgba(35, 20, 24, 0.97)
+            );
+            color: white;
+            padding: 65px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-panel::before {
+            content: "NW";
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            font-size: 230px;
+            color: rgba(255,255,255,0.045);
+            right: -25px;
+            bottom: -45px;
+        }
+
+        .welcome-label {
+            color: #e3c995;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 11px;
+            margin-bottom: 25px;
+        }
+
+        .welcome-panel h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 47px;
+            line-height: 1.2;
+            margin-bottom: 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-panel h1 span {
+            color: #e2c38d;
+            font-style: italic;
+        }
+
+        .welcome-panel p {
+            color: #eee1df;
+            line-height: 1.9;
+            font-size: 14px;
+            max-width: 360px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-line {
+            width: 65px;
+            height: 3px;
+            background: #d8b77a;
+            margin: 30px 0;
+        }
+
+        .welcome-note {
+            color: #e2c38d;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* FORM PANEL */
+        .form-panel {
+            padding: 55px 55px;
+        }
+
+        .form-heading {
+            margin-bottom: 28px;
+        }
+
+        .form-heading small {
+            color: #a77a64;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .form-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 37px;
+            color: #211b1b;
+            margin: 10px 0;
+        }
+
+        .form-heading p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e4ded8;
+            background: #fdfbf9;
+            border-radius: 7px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #a77a64;
+            box-shadow: 0 0 0 3px rgba(167,122,100,0.10);
+        }
+
+        .password-hint {
+            font-size: 11px;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        .signup-button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            background: #211b1b;
+            color: white;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 7px;
+        }
+
+        .signup-button:hover {
+            background: #9b7540;
+            transform: translateY(-2px);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 24px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .login-link a {
+            color: #946a59;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #171515;
+            color: #ccc;
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        footer span {
+            color: #d8b77a;
+        }
+
+        /* MOBILE */
+        @media (max-width: 800px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .signup-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                padding: 45px 35px;
+                min-height: 300px;
+            }
+
+            .welcome-panel h1 {
+                font-size: 38px;
+            }
+
+            .form-panel {
+                padding: 45px 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .signup-container {
+                padding: 30px 15px;
+            }
+
+            .form-heading h2 {
+                font-size: 31px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="index.php" class="logo">NELLY WEAR</a>
+
+        <nav>
+            <a href="index.php">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="categories.html">Categories</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Sign In</a>
+            <a href="signup.html" class="active">Create Account</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </header>
+
+    <!-- SIGNUP SECTION -->
+    <main class="signup-container">
+
+        <div class="signup-wrapper">
+
+            <!-- WELCOME PANEL -->
+            <section class="welcome-panel">
+
+                <div class="welcome-label">Join the Nelly Wear Community</div>
+
+                <h1>
+                    Discover Your<br>
+                    <span>Own Style.</span>
+                </h1>
+
+                <p>
+                    Create your account and step into a world
+                    of effortless fashion. Explore beautiful
+                    collections, find your favourite pieces
+                    and let your style speak for you.
+                </p>
+
+                <div class="welcome-line"></div>
+
+                <div class="welcome-note">
+                    Fashion • Confidence • Elegance
+                </div>
+
+            </section>
+
+            <!-- SIGNUP FORM -->
+            <section class="form-panel">
+
+                <div class="form-heading">
+                    <small>Become a Member</small>
+                    <h2>Create Account</h2>
+                    <p>Join us today. Your fashion journey starts here.</p>
+                </div>
+
+                <form action="signup.php" method="POST">
+
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="fullname"
+                            name="fullname"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <p class="password-hint">
+                            Your password must contain at least 8 characters.
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Enter your password again"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="signup-button">
+                        CREATE MY ACCOUNT →
+                    </button>
+
+                </form>
+
+                <div class="login-link">
+                    Already have an account?
+                    <a href="login.html">Sign In</a>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 <span>Nelly Wear</span>. All Rights Reserved.</p>
+        <p>Style That Speaks For You | Nakuru, Kenya</p>
+    </footer>
+
+</body>
+</html>
