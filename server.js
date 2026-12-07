@@ -153,7 +153,13 @@ function createSession({ role, userId, displayName, email }) {
 
 function getSession(req) {
   const cookies = parseCookies(req.headers.cookie);
-  const sid = cookies.nelly_session;
+  let sid = cookies.nelly_session;
+  if (!sid) {
+    const authHeader = String(req.headers.authorization ?? "");
+    if (authHeader.startsWith("Bearer ")) {
+      sid = authHeader.slice(7).trim();
+    }
+  }
   if (!sid) return null;
   const row = db
     .prepare(
@@ -172,8 +178,11 @@ function getSession(req) {
 function verifyOrigin(req) {
   const origin = req.headers.origin;
   if (!origin) return true;
-  const forwardedHost = req.headers["x-forwarded-host"];
-  const host = (Array.isArray(forwardedHost) ? forwardedHost[0] : forwardedHost) || req.headers.host;
+  const forwardedHostRaw = req.headers["x-forwarded-host"];
+  const forwardedHost = Array.isArray(forwardedHostRaw)
+    ? String(forwardedHostRaw[0] ?? "").split(",")[0].trim()
+    : String(forwardedHostRaw ?? "").split(",")[0].trim();
+  const host = forwardedHost || String(req.headers.host ?? "").split(",")[0].trim();
   if (!host) return false;
   try {
     const parsedOrigin = new URL(origin);
@@ -971,15 +980,26 @@ app.get("/api/customer/orders", requireCustomer, (req, res) => {
 });
 
 // ---------- ADMIN AUTH & FIRST-RUN SETUP ----------
+function getEnvAdminConfig() {
+  return {
+    passcode: String(process.env.ADMIN_PASSCODE ?? "").trim(),
+    email: String(process.env.ADMIN_EMAIL ?? "").trim(),
+    username: String(process.env.ADMIN_USERNAME ?? "").trim(),
+  };
+}
+
 app.get("/api/admin/status", (req, res) => {
-  const envPasscode = String(process.env.ADMIN_PASSCODE ?? "").trim();
+  const envAdmin = getEnvAdminConfig();
   const countRow = db.prepare("SELECT COUNT(*) AS count FROM admins").get();
   const session = getSession(req);
   const csrfToken = session ? session.csrf_token : createGuestCsrfToken();
 
   res.json({
-    configured: Boolean(envPasscode) || countRow.count > 0,
-    hasEnvPasscode: Boolean(envPasscode),
+    configured: Boolean(envAdmin.passcode) || countRow.count > 0,
+    hasEnvPasscode: Boolean(envAdmin.passcode),
+    requiresEnvIdentifier: Boolean(
+      envAdmin.passcode && (envAdmin.email || envAdmin.username)
+    ),
     hasDbAdmin: countRow.count > 0,
     admin:
       session && session.role === "admin"
@@ -995,8 +1015,8 @@ app.get("/api/admin/status", (req, res) => {
 });
 
 app.post("/api/admin/setup", verifyCsrf, (req, res) => {
-  const envPasscode = String(process.env.ADMIN_PASSCODE ?? "").trim();
-  if (envPasscode) {
+  const envAdmin = getEnvAdminConfig();
+  if (envAdmin.passcode) {
     return res.status(409).json({
       error: "Administrator passcode is already configured via environment settings.",
     });
@@ -1047,6 +1067,7 @@ app.post("/api/admin/setup", verifyCsrf, (req, res) => {
 
     return res.status(201).json({
       admin: { id: admin.id, name: admin.username, email: admin.email, csrfToken },
+      sessionToken: sid,
     });
   } catch (err) {
     return res
@@ -1058,24 +1079,47 @@ app.post("/api/admin/setup", verifyCsrf, (req, res) => {
 app.post("/api/admin/login", verifyCsrf, (req, res) => {
   const identifier = String(req.body.identifier ?? "").trim();
   const password = String(req.body.password ?? "");
-  const envPasscode = String(process.env.ADMIN_PASSCODE ?? "").trim();
+  const envAdmin = getEnvAdminConfig();
 
   if (!password) {
     return res.status(400).json({ error: "Password is required." });
   }
 
-  if (envPasscode) {
-    if (!safeCompareStrings(password, envPasscode)) {
+  if (envAdmin.passcode) {
+    const needsIdentifier = Boolean(envAdmin.email || envAdmin.username);
+    if (needsIdentifier) {
+      if (!identifier) {
+        return res
+          .status(400)
+          .json({ error: "Please enter your administrator username or email." });
+      }
+      const idLower = identifier.toLowerCase();
+      const matchesEmail =
+        Boolean(envAdmin.email) && idLower === envAdmin.email.toLowerCase();
+      const matchesUsername =
+        Boolean(envAdmin.username) && idLower === envAdmin.username.toLowerCase();
+      if (
+        (!matchesEmail && !matchesUsername) ||
+        !safeCompareStrings(password, envAdmin.passcode)
+      ) {
+        return res.status(401).json({
+          error: "Incorrect administrator username/email or passcode. Please try again.",
+        });
+      }
+    } else if (!safeCompareStrings(password, envAdmin.passcode)) {
       return res.status(401).json({
         error: "Incorrect administrator passcode. Please try again.",
       });
     }
+
     const existingAdmin = db
       .prepare("SELECT id, username, email FROM admins ORDER BY id ASC LIMIT 1")
       .get();
     const userId = existingAdmin ? existingAdmin.id : 0;
-    const displayName = existingAdmin ? existingAdmin.username : "Administrator";
-    const email = existingAdmin ? existingAdmin.email : "admin@nellywear.com";
+    const displayName =
+      envAdmin.username || (existingAdmin ? existingAdmin.username : "Administrator");
+    const email =
+      envAdmin.email || (existingAdmin ? existingAdmin.email : "admin@nellywear.com");
     const { sid, csrfToken } = createSession({
       role: "admin",
       userId,
@@ -1085,6 +1129,7 @@ app.post("/api/admin/login", verifyCsrf, (req, res) => {
     setSessionCookie(res, sid);
     return res.json({
       admin: { id: userId, name: displayName, email, csrfToken },
+      sessionToken: sid,
     });
   }
 
@@ -1120,6 +1165,7 @@ app.post("/api/admin/login", verifyCsrf, (req, res) => {
       email: admin.email,
       csrfToken,
     },
+    sessionToken: sid,
   });
 });
 

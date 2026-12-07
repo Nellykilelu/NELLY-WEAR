@@ -139,6 +139,9 @@
 
                 <button type="submit" id="adminLoginBtn" class="btn" style="width:100%;margin-top:18px;">SIGN IN TO DASHBOARD</button>
             </form>
+            <p id="envPasscodeHint" class="subtext" style="display:none;margin-top:16px;margin-bottom:0;font-size:12px;background:#faf8f4;padding:10px 12px;border-radius:5px;border-left:3px solid #d8b77a;">
+                Want to enter your own username, email, and password instead? Remove <strong>ADMIN_PASSCODE</strong> in AI Studio <strong>Settings → Secrets</strong> and refresh this page to unlock First-Run Admin Setup.
+            </p>
         </div>
     </div>
 </section>
@@ -313,8 +316,27 @@
 <script>
 (function () {
   let csrfToken = "";
+  let sessionToken = "";
+  try {
+    sessionToken = sessionStorage.getItem("nellyAdminSession") || "";
+  } catch {
+    sessionToken = "";
+  }
   let categoriesCache = [];
   let productsCache = [];
+
+  function setSessionToken(token) {
+    sessionToken = token || "";
+    try {
+      if (sessionToken) {
+        sessionStorage.setItem("nellyAdminSession", sessionToken);
+      } else {
+        sessionStorage.removeItem("nellyAdminSession");
+      }
+    } catch {
+      // ignore storage restrictions
+    }
+  }
 
   function esc(str) {
     return String(str ?? "")
@@ -337,14 +359,15 @@
 
   async function api(url, options) {
     const opts = Object.assign({ credentials: "same-origin" }, options || {});
-    opts.headers = Object.assign(
-      {
-        "Content-Type": "application/json",
-        "X-CSRF-Token": csrfToken,
-        "X-Requested-With": "XMLHttpRequest",
-      },
-      opts.headers || {}
-    );
+    const baseHeaders = {
+      "Content-Type": "application/json",
+      "X-CSRF-Token": csrfToken,
+      "X-Requested-With": "XMLHttpRequest",
+    };
+    if (sessionToken) {
+      baseHeaders["Authorization"] = "Bearer " + sessionToken;
+    }
+    opts.headers = Object.assign(baseHeaders, opts.headers || {});
     const res = await fetch(url, opts);
     const data = await res.json().catch(function () { return {}; });
     if (!res.ok) {
@@ -356,7 +379,7 @@
   }
 
   async function init() {
-    const status = await api("/api/admin/status", { method: "GET", headers: {} });
+    const status = await api("/api/admin/status", { method: "GET" });
     csrfToken = status.csrfToken || "";
 
     if (status.admin) {
@@ -376,14 +399,21 @@
     } else {
       document.getElementById("setupFormWrap").style.display = "none";
       document.getElementById("loginFormWrap").style.display = "block";
-      if (status.hasEnvPasscode) {
+      if (status.hasEnvPasscode && !status.requiresEnvIdentifier) {
         document.getElementById("identifierGroup").style.display = "none";
         document.getElementById("loginSubtext").textContent =
           "Enter the configured administrator passcode (ADMIN_PASSCODE) to sign in.";
+        document.getElementById("envPasscodeHint").style.display = "block";
+      } else if (status.hasEnvPasscode && status.requiresEnvIdentifier) {
+        document.getElementById("identifierGroup").style.display = "block";
+        document.getElementById("loginSubtext").textContent =
+          "Enter your configured administrator email/username and passcode to sign in.";
+        document.getElementById("envPasscodeHint").style.display = "block";
       } else {
         document.getElementById("identifierGroup").style.display = "block";
         document.getElementById("loginSubtext").textContent =
           "Sign in with your administrator credentials to manage products, categories, customers, and orders.";
+        document.getElementById("envPasscodeHint").style.display = "none";
       }
     }
   }
@@ -627,6 +657,7 @@
         }),
       });
       csrfToken = data.admin.csrfToken;
+      setSessionToken(data.sessionToken || "");
       enterDashboard(data.admin, false);
     } catch (err) {
       showBox("authMsg", err.message, true);
@@ -650,7 +681,7 @@
 
     try {
       if (!csrfToken) {
-        const s = await api("/api/admin/status", { method: "GET", headers: {} });
+        const s = await api("/api/admin/status", { method: "GET" });
         csrfToken = s.csrfToken || "";
       }
 
@@ -662,7 +693,8 @@
         });
       } catch (firstErr) {
         if (firstErr.status === 403) {
-          const refreshed = await api("/api/admin/status", { method: "GET", headers: {} });
+          setSessionToken("");
+          const refreshed = await api("/api/admin/status", { method: "GET" });
           csrfToken = refreshed.csrfToken || "";
           data = await api("/api/admin/login", {
             method: "POST",
@@ -674,6 +706,7 @@
       }
 
       csrfToken = data.admin.csrfToken;
+      setSessionToken(data.sessionToken || "");
       pwInput.value = "";
       const status = await api("/api/admin/status", { method: "GET" });
       enterDashboard(data.admin, status.hasEnvPasscode);
@@ -694,6 +727,7 @@
     } catch {
       // ignore if session already expired
     } finally {
+      setSessionToken("");
       document.getElementById("loginPassword").value = "";
       await init().catch(function (err) {
         showBox("authMsg", err.message || "Could not refresh login form.", true);
