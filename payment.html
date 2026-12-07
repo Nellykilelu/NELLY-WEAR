@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment | Nelly Wear</title>
+    <title>Order Confirmation & Payment | Nelly Wear</title>
 
     <style>
         * {
@@ -40,11 +39,17 @@
         nav {
             display: flex;
             gap: 18px;
+            flex-wrap: wrap;
         }
 
         nav a {
             color: white;
             text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #d8b77a;
         }
 
         .heading {
@@ -53,12 +58,32 @@
         }
 
         .payment-container {
-            max-width: 600px;
+            max-width: 680px;
             margin: 0 auto 70px;
             padding: 35px;
             background: white;
             border-radius: 8px;
             box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .confirmation-banner {
+            background: #edf7ed;
+            border-left: 4px solid #1f5c2e;
+            padding: 16px 18px;
+            border-radius: 6px;
+            margin-bottom: 22px;
+        }
+
+        .confirmation-banner h2 {
+            color: #1f5c2e;
+            font-size: 19px;
+            margin-bottom: 6px;
+        }
+
+        .confirmation-banner p {
+            color: #2c4a32;
+            font-size: 13px;
+            line-height: 1.6;
         }
 
         .mpesa-logo {
@@ -67,10 +92,32 @@
             padding: 18px;
             text-align: center;
             border-radius: 6px;
-            font-size: 24px;
+            font-size: 22px;
             font-weight: bold;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
         }
+
+        .status-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .badge-pending, .badge-unverified { background: #fff7e8; color: #9b7540; }
+        .badge-paid, .badge-delivered { background: #edf7ed; color: #1f5c2e; }
+        .badge-processing { background: #e8f1ff; color: #1e4e8c; }
+        .badge-shipped { background: #efe8ff; color: #562b9c; }
+        .badge-cancelled, .badge-failed { background: #fdecec; color: #8f2430; }
 
         .details {
             background: #faf8f4;
@@ -80,12 +127,26 @@
         }
 
         .details p {
-            margin: 12px 0;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .order-items-list {
+            border-top: 1px solid #eee;
+            margin-top: 12px;
+            padding-top: 12px;
+        }
+
+        .item-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 14px;
         }
 
         .amount {
             text-align: center;
-            padding: 25px;
+            padding: 22px;
             border-top: 1px solid #eee;
             border-bottom: 1px solid #eee;
             margin: 20px 0;
@@ -94,13 +155,24 @@
         .amount h2 {
             color: #087b45;
             font-size: 32px;
-            margin-top: 10px;
+            margin-top: 8px;
         }
 
         .notice {
             background: #fff7e8;
             padding: 15px;
             border-radius: 5px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .mpesa-result {
+            display: none;
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 5px;
+            background: #f5f0e6;
+            border-left: 4px solid #9b7540;
             font-size: 14px;
             line-height: 1.6;
         }
@@ -115,19 +187,26 @@
             font-size: 15px;
             font-weight: bold;
             cursor: pointer;
-            margin-top: 25px;
+            margin-top: 22px;
         }
 
-        button:hover {
+        button:hover:not(:disabled) {
             background: #065d34;
         }
 
-        .back-link {
-            display: block;
-            text-align: center;
+        .links-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
             margin-top: 20px;
+        }
+
+        .back-link {
             color: #9b7540;
             text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
         }
 
         footer {
@@ -142,6 +221,10 @@
                 justify-content: center;
             }
 
+            nav {
+                justify-content: center;
+            }
+
             .payment-container {
                 margin: 0 12px 40px;
                 padding: 22px;
@@ -153,58 +236,24 @@
 <body>
 
 <header>
-    <a href="index.html" class="logo">NELLY WEAR</a>
+    <a href="index.php" class="logo">NELLY WEAR</a>
 
     <nav>
-        <a href="index.html">Home</a>
+        <a href="index.php">Home</a>
         <a href="shop.html">Shop</a>
-        <a href="cart.html">Cart</a>
+        <a href="categories.html">Categories</a>
+        <a href="orders.html">My Orders</a>
+        <a href="cart.html">Cart (0)</a>
     </nav>
 </header>
 
 <section class="heading">
-    <h1>Secure Payment</h1>
-    <p>Complete your Nelly Wear order.</p>
+    <h1>Order Confirmation & Payment</h1>
+    <p>Review your saved Nelly Wear order and payment status.</p>
 </section>
 
-<main class="payment-container">
-
-    <div class="mpesa-logo">
-        M-PESA PAYMENT
-    </div>
-
-    <div class="details">
-        <h3>Customer Details</h3>
-
-        <p><strong>Name:</strong> <span id="customer-name"></span></p>
-
-        <p><strong>Phone:</strong> <span id="customer-phone"></span></p>
-
-        <p><strong>Email:</strong> <span id="customer-email"></span></p>
-    </div>
-
-    <div class="amount">
-        <p>Total Amount to Pay</p>
-        <h2>KSh <span id="payment-total">0</span></h2>
-    </div>
-
-    <div class="notice">
-        <strong>How M-Pesa payment works</strong>
-        <p>
-            Once payment integration is activated, you will receive
-            an M-Pesa payment request on your phone.
-            Enter your M-Pesa PIN to authorize the payment.
-        </p>
-    </div>
-
-    <button type="button" id="pay-button">
-        PAY WITH M-PESA
-    </button>
-
-    <a href="checkout.html" class="back-link">
-        Back to Checkout
-    </a>
-
+<main class="payment-container" id="paymentContainer">
+    <p style="text-align:center;color:#777;">Loading order confirmation...</p>
 </main>
 
 <footer>
@@ -212,46 +261,204 @@
     <p>Nakuru, Kenya</p>
 </footer>
 
+<script src="site-nav.js"></script>
 <script>
+(async function () {
+  const esc = window.nellyEscapeHtml;
+  const container = document.getElementById("paymentContainer");
+  const params = new URLSearchParams(window.location.search);
+  let orderRef = params.get("order");
+  let token = params.get("token");
 
-    const checkout = JSON.parse(
-        localStorage.getItem("nellyCheckout")
-    );
-
-    const cart = JSON.parse(
-        localStorage.getItem("nellyCart")
-    ) || [];
-
-    if (!checkout || cart.length === 0) {
-
-        alert("Please complete your checkout first.");
-        window.location.href = "shop.html";
-
-    } else {
-
-        document.getElementById("customer-name").textContent =
-            checkout.fullname;
-
-        document.getElementById("customer-phone").textContent =
-            checkout.phone;
-
-        document.getElementById("customer-email").textContent =
-            checkout.email;
-
-        document.getElementById("payment-total").textContent =
-            Number(checkout.total).toLocaleString();
-
+  if (!orderRef) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("nellyLastOrder"));
+      if (saved) {
+        orderRef = saved.orderRef;
+        token = saved.accessToken;
+      }
+    } catch {
+      // ignore
     }
+  }
 
-    document.getElementById("pay-button").addEventListener("click", function() {
+  if (!orderRef) {
+    container.innerHTML =
+      '<div style="text-align:center;padding:20px;"><h2>No active order selected</h2><p style="margin:12px 0;color:#666;">Please place an order from your shopping cart or view your order history.</p><a class="back-link" href="shop.html">Continue Shopping</a></div>';
+    return;
+  }
 
-        alert(
-            "Your order details are ready. M-Pesa payment processing " +
-            "has not yet been connected. We will connect the Daraja API next."
-        );
-
+  try {
+    const query = token ? "?token=" + encodeURIComponent(token) : "";
+    const res = await fetch("/api/orders/" + encodeURIComponent(orderRef) + query, {
+      credentials: "same-origin",
     });
 
+    if (!res.ok) {
+      container.innerHTML =
+        '<div style="text-align:center;padding:20px;"><h2>Order not found or unauthorized</h2><p style="margin:12px 0;color:#666;">Please sign in or check your order reference.</p><a class="back-link" href="orders.html">Go to My Orders</a></div>';
+      return;
+    }
+
+    const data = await res.json();
+    const order = data.order;
+    const items = data.items || [];
+
+    const itemsHtml = items
+      .map(function (it) {
+        return (
+          '<div class="item-line"><span>' +
+          esc(it.product_name) +
+          " (" +
+          esc(it.size) +
+          ") &times; " +
+          it.quantity +
+          "</span><strong>KSh " +
+          Number(it.subtotal).toLocaleString() +
+          "</strong></div>"
+        );
+      })
+      .join("");
+
+    const isPaid = order.payment_status === "paid";
+    const isCod = order.payment_method === "Pay on Delivery";
+
+    let paymentBlock = "";
+    if (isPaid) {
+      paymentBlock = `
+        <div class="notice" style="background:#edf7ed;border-left:4px solid #1f5c2e;">
+          <strong>Payment Verified</strong>
+          <p>Your payment has been verified${order.mpesa_receipt ? " (Receipt: " + esc(order.mpesa_receipt) + ")" : ""}.</p>
+        </div>
+      `;
+    } else if (isCod) {
+      paymentBlock = `
+        <div class="notice" style="background:#fff7e8;border-left:4px solid #9b7540;">
+          <strong>Pay on Delivery Selected</strong>
+          <p>Your order is confirmed! Please have <strong>KSh ${Number(order.total_amount).toLocaleString()}</strong> ready in cash or M-Pesa when your delivery arrives. Payment status stays <strong>Pending</strong> until collected.</p>
+        </div>
+      `;
+    } else {
+      paymentBlock = `
+        <div class="notice">
+          <strong>How to Pay via M-Pesa (Free Manual Verification)</strong>
+          <p style="margin-top:6px;">
+            1. Open M-Pesa on your phone and send <strong>KSh ${Number(order.total_amount).toLocaleString()}</strong>.<br>
+            2. Use Order Reference <strong>${esc(order.order_ref)}</strong> as the account/reference.<br>
+            3. Enter your M-Pesa SMS confirmation code below so our team can verify it.
+          </p>
+        </div>
+
+        <form id="receiptForm" style="margin-top:18px;">
+          <label for="mpesaReceiptInput" style="display:block;font-weight:bold;font-size:13px;margin-bottom:8px;">M-Pesa Confirmation Code</label>
+          <input type="text" id="mpesaReceiptInput" value="${esc(order.mpesa_receipt || "")}" placeholder="e.g. UBC4K9X2M1" pattern="[A-Za-z0-9]{6,20}" required style="width:100%;padding:13px;border:1px solid #ccc;border-radius:5px;font-size:15px;text-transform:uppercase;">
+          <button type="submit" id="submitReceiptBtn">SUBMIT M-PESA CODE FOR VERIFICATION</button>
+        </form>
+        <div class="mpesa-result" id="mpesaResult" style="${order.mpesa_receipt ? "display:block;" : ""}">
+          ${order.mpesa_receipt ? "Code <strong>" + esc(order.mpesa_receipt) + "</strong> submitted. Awaiting administrator verification." : ""}
+        </div>
+      `;
+    }
+
+    container.innerHTML = `
+      <div class="confirmation-banner">
+        <h2>Order Confirmed: ${esc(order.order_ref)}</h2>
+        <p>Your order has been safely recorded on ${esc(order.created_at)}. Refreshing this page will not duplicate your order.</p>
+      </div>
+
+      <div class="mpesa-logo">
+        ${isCod ? "PAY ON DELIVERY" : "M-PESA PAYMENT"}
+      </div>
+
+      <div class="status-row" id="statusRow">
+        <span class="badge badge-${esc(order.order_status)}">Order Status: ${esc(order.order_status)}</span>
+        <span class="badge badge-${esc(order.payment_status)}" id="paymentStatusBadge">Payment Status: ${esc(order.payment_status)}</span>
+      </div>
+
+      <div class="details">
+        <h3>Customer & Delivery Details</h3>
+        <p><strong>Name:</strong> ${esc(order.customer_name)}</p>
+        <p><strong>Phone:</strong> ${esc(order.phone)}</p>
+        <p><strong>Email:</strong> ${esc(order.customer_email)}</p>
+        <p><strong>Delivery Location:</strong> ${esc(order.delivery_location)}</p>
+        <p><strong>Payment Method:</strong> ${esc(order.payment_method)}</p>
+        ${order.mpesa_receipt ? `<p id="receiptLine"><strong>M-Pesa Code:</strong> ${esc(order.mpesa_receipt)}</p>` : `<p id="receiptLine" style="display:none;"></p>`}
+        <div class="order-items-list">
+          <strong>Ordered Items</strong>
+          ${itemsHtml}
+        </div>
+      </div>
+
+      <div class="amount">
+        <p>Verified Order Total</p>
+        <h2>KSh ${Number(order.total_amount).toLocaleString()}</h2>
+      </div>
+
+      ${paymentBlock}
+
+      <div class="links-row">
+        <a href="orders.html" class="back-link">View My Orders</a>
+        <a href="shop.html" class="back-link">Continue Shopping</a>
+      </div>
+    `;
+
+    const receiptForm = document.getElementById("receiptForm");
+    if (receiptForm) {
+      receiptForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const resultBox = document.getElementById("mpesaResult");
+        const btn = document.getElementById("submitReceiptBtn");
+        const code = document.getElementById("mpesaReceiptInput").value.trim().toUpperCase();
+        btn.disabled = true;
+        try {
+          const sess = await window.nellyEnsureSession();
+          const mRes = await fetch(
+            "/api/orders/" + encodeURIComponent(order.order_ref) + "/submit-receipt",
+            {
+              method: "POST",
+              credentials: "same-origin",
+              headers: {
+                "Content-Type": "application/json",
+                "X-CSRF-Token": sess.csrfToken || window.__nellyCsrfToken || "",
+                "X-Requested-With": "XMLHttpRequest",
+              },
+              body: JSON.stringify({
+                mpesa_receipt: code,
+                accessToken: token || "",
+              }),
+            }
+          );
+          const mData = await mRes.json();
+          if (!mRes.ok) {
+            resultBox.style.background = "#fdecec";
+            resultBox.style.borderLeftColor = "#8f2430";
+            resultBox.textContent = mData.error || "Could not submit confirmation code.";
+            resultBox.style.display = "block";
+          } else {
+            resultBox.style.background = "#edf7ed";
+            resultBox.style.borderLeftColor = "#1f5c2e";
+            resultBox.textContent = mData.message;
+            resultBox.style.display = "block";
+            const badge = document.getElementById("paymentStatusBadge");
+            badge.className = "badge badge-" + esc(mData.order.payment_status);
+            badge.textContent = "Payment Status: " + mData.order.payment_status;
+            const rcptLine = document.getElementById("receiptLine");
+            rcptLine.innerHTML = "<strong>M-Pesa Code:</strong> " + esc(mData.order.mpesa_receipt);
+            rcptLine.style.display = "block";
+          }
+        } catch {
+          resultBox.textContent = "Network error submitting M-Pesa code.";
+          resultBox.style.display = "block";
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+  } catch {
+    container.innerHTML =
+      '<div style="text-align:center;padding:20px;"><p>Could not load order confirmation.</p></div>';
+  }
+})();
 </script>
 
 </body>

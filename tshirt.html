@@ -15,19 +15,20 @@
         }
 
         header {
-            background: white;
+            background: #171717;
             padding: 22px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
         }
 
-        header a {
-            text-decoration: none;
-            color: #222;
-        }
-
-        .logo { font-size: 24px; font-weight: bold; letter-spacing: 2px; }
+        .logo { color: #d8b77a; font-size: 25px; font-weight: bold; text-decoration: none; letter-spacing: 2px; }
+        nav { display: flex; gap: 18px; flex-wrap: wrap; }
+        nav a { color: white; text-decoration: none; font-size: 14px; }
+        nav a:hover { color: #d8b77a; }
+        footer { background: #171717; color: white; text-align: center; padding: 25px; }
 
         .product {
             max-width: 950px;
@@ -91,8 +92,17 @@
 <body>
 
 <header>
-    <a href="index.html" class="logo">NELLY WEAR</a>
-    <a href="shop.html">Continue Shopping</a>
+    <a href="index.php" class="logo">NELLY WEAR</a>
+    <nav>
+        <a href="index.php">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Sign In</a>
+        <a href="signup.html">Create Account</a>
+        <a href="cart.html">Cart (0)</a>
+    </nav>
 </header>
 
 <div class="product">
@@ -135,6 +145,11 @@
     </div>
 
 </div>
+<footer>
+    <p>&copy; 2026 Nelly Wear. All Rights Reserved.</p>
+    <p>Nakuru, Kenya</p>
+</footer>
+<script src="site-nav.js"></script>
 <script src="cart.js"></script>
 
 </body>

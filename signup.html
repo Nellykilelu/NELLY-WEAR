@@ -327,7 +327,7 @@
             <a href="contact.html">Contact</a>
             <a href="login.html">Sign In</a>
             <a href="signup.html" class="active">Create Account</a>
-            <a href="cart.html">Cart</a>
+            <a href="cart.html">Cart (0)</a>
         </nav>
     </header>
 
@@ -370,7 +370,9 @@
                     <p>Join us today. Your fashion journey starts here.</p>
                 </div>
 
-                <form action="signup.php" method="POST">
+                <div id="signupError" style="display:none;background:#fdecec;color:#8f2430;padding:12px 14px;border-radius:6px;margin-bottom:16px;font-size:13px;border-left:4px solid #8f2430;"></div>
+
+                <form id="signupForm" action="signup.php" method="POST">
 
                     <div class="form-group">
                         <label for="fullname">Full Name</label>
@@ -453,5 +455,20 @@
         <p>Style That Speaks For You | Nakuru, Kenya</p>
     </footer>
 
+    <script src="site-nav.js"></script>
+    <script>
+      document.getElementById("signupForm").addEventListener("submit", function (e) {
+        const pw = document.getElementById("password").value;
+        const cpw = document.getElementById("confirmPassword").value;
+        const errBox = document.getElementById("signupError");
+        if (pw !== cpw) {
+          e.preventDefault();
+          errBox.textContent = "Your passwords do not match.";
+          errBox.style.display = "block";
+        } else {
+          errBox.style.display = "none";
+        }
+      });
+    </script>
 </body>
 </html>

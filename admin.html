@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Nelly Wear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', Arial, sans-serif; background: #faf8f4; color: #222; min-height: 100vh; display: flex; flex-direction: column; }
+        header {
+            background: #171717; color: #fff; padding: 18px 6%;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+            border-bottom: 2px solid #d8b77a;
+        }
+        .logo { color: #d8b77a; font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; text-decoration: none; letter-spacing: 2px; }
+        .header-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+        .header-right a, .header-right button {
+            color: #fff; text-decoration: none; background: transparent; border: 1px solid #d8b77a;
+            padding: 7px 14px; border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 12px;
+        }
+        .header-right a:hover, .header-right button:hover { background: #d8b77a; color: #171717; }
+
+        .auth-wrap { max-width: 480px; margin: 55px auto; padding: 0 18px; width: 100%; }
+        .card { background: #fff; padding: 32px; border-radius: 10px; box-shadow: 0 5px 22px rgba(0,0,0,0.07); }
+        .card h1, .card h2 { font-family: 'Playfair Display', serif; margin-bottom: 10px; color: #171717; }
+        .subtext { color: #666; font-size: 13px; line-height: 1.6; margin-bottom: 20px; }
+        label { display: block; font-size: 12px; font-weight: 600; margin: 14px 0 6px; color: #333; }
+        input, select, textarea {
+            width: 100%; padding: 11px 12px; border: 1px solid #ddd; border-radius: 5px;
+            font-family: inherit; font-size: 13px; background: #fff;
+        }
+        textarea { min-height: 82px; resize: vertical; }
+        .btn {
+            display: inline-block; padding: 11px 18px; background: #171717; color: #fff;
+            border: none; border-radius: 5px; cursor: pointer; font-family: inherit;
+            font-size: 13px; font-weight: 600;
+        }
+        .btn:hover:not(:disabled) { background: #9b7540; }
+        .btn:disabled { background: #999; cursor: not-allowed; }
+        .btn-gold { background: #9b7540; }
+        .btn-gold:hover:not(:disabled) { background: #7f5d2f; }
+        .btn-danger { background: #a83232; }
+        .btn-danger:hover:not(:disabled) { background: #842222; }
+        .btn-sm { padding: 7px 12px; font-size: 12px; }
+        .msg-box { display: none; padding: 12px 14px; border-radius: 5px; margin-bottom: 16px; font-size: 13px; }
+        .msg-error { background: #fdecec; color: #8f2430; border-left: 4px solid #8f2430; }
+        .msg-ok { background: #edf7ed; color: #1f5c2e; border-left: 4px solid #1f5c2e; }
+
+        .dash-wrap { max-width: 1280px; margin: 28px auto 60px; padding: 0 5%; width: 100%; flex: 1; display: none; }
+        .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+        .tab-btn {
+            padding: 10px 18px; border: 1px solid #d8b77a; background: #fff; color: #222;
+            border-radius: 5px; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 500;
+        }
+        .tab-btn.active { background: #4b1f32; color: #fff; border-color: #4b1f32; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 26px; }
+        .stat-card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 3px 12px rgba(0,0,0,0.05); border-top: 3px solid #d8b77a; }
+        .stat-label { font-size: 12px; color: #777; text-transform: uppercase; letter-spacing: 1px; }
+        .stat-value { font-size: 26px; font-weight: 700; color: #171717; margin-top: 8px; }
+        .stat-note { font-size: 11px; color: #9b7540; margin-top: 4px; }
+
+        .panel { background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 3px 12px rgba(0,0,0,0.05); margin-bottom: 24px; }
+        .panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #eee; vertical-align: middle; }
+        th { background: #faf8f4; color: #444; font-weight: 600; font-size: 12px; text-transform: uppercase; }
+        .thumb { width: 48px; height: 56px; object-fit: cover; border-radius: 4px; }
+        .badge { display: inline-block; padding: 3px 9px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: capitalize; }
+        .badge-pending, .badge-unverified { background: #fff7e8; color: #9b7540; }
+        .badge-processing { background: #e8f1ff; color: #1e4e8c; }
+        .badge-shipped { background: #efe8ff; color: #562b9c; }
+        .badge-delivered, .badge-paid { background: #edf7ed; color: #1f5c2e; }
+        .badge-cancelled, .badge-failed { background: #fdecec; color: #8f2430; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+        .tab-section { display: none; }
+        .tab-section.active { display: block; }
+        footer { background: #171717; color: #ccc; text-align: center; padding: 20px; font-size: 12px; margin-top: auto; }
+        @media(max-width: 650px) {
+            .card { padding: 22px 18px; }
+            .panel { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.php" class="logo">NELLY WEAR ADMIN</a>
+    <div class="header-right">
+        <span id="adminIdentity"></span>
+        <a href="shop.html">View Storefront</a>
+        <button type="button" id="adminLogoutBtn" style="display:none;">Sign Out</button>
+    </div>
+</header>
+
+<section class="auth-wrap" id="authSection">
+    <div class="card">
+        <div id="authMsg" class="msg-box"></div>
+
+        <!-- First-run setup form (shown only when no admin is configured yet) -->
+        <div id="setupFormWrap" style="display:none;">
+            <h2>First-Run Admin Setup</h2>
+            <p class="subtext">Create your Nelly Wear administrator account. Once created, this setup locks automatically.</p>
+            <form id="adminSetupForm">
+                <label for="setupUsername">Username</label>
+                <input type="text" id="setupUsername" placeholder="e.g. nelly_admin" required>
+
+                <label for="setupEmail">Admin Email</label>
+                <input type="email" id="setupEmail" placeholder="admin@nellywear.com" required>
+
+                <label for="setupPassword">Password (min 8 characters)</label>
+                <input type="password" id="setupPassword" minlength="8" required>
+
+                <label for="setupConfirm">Confirm Password</label>
+                <input type="password" id="setupConfirm" minlength="8" required>
+
+                <button type="submit" class="btn" style="width:100%;margin-top:18px;">CREATE ADMIN ACCOUNT</button>
+            </form>
+        </div>
+
+        <!-- Admin login form -->
+        <div id="loginFormWrap" style="display:none;">
+            <h1>Administrator Sign In</h1>
+            <p class="subtext" id="loginSubtext">Sign in with your administrator credentials to manage products, categories, customers, and orders.</p>
+            <form id="adminLoginForm">
+                <div id="identifierGroup">
+                    <label for="loginIdentifier">Username or Email</label>
+                    <input type="text" id="loginIdentifier" placeholder="Enter admin username or email">
+                </div>
+
+                <label for="loginPassword">Password / Passcode</label>
+                <input type="password" id="loginPassword" placeholder="Enter administrator password" required>
+
+                <button type="submit" class="btn" style="width:100%;margin-top:18px;">SIGN IN TO DASHBOARD</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<main class="dash-wrap" id="dashboardSection">
+    <div id="dashMsg" class="msg-box"></div>
+
+    <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="overview">Overview</button>
+        <button type="button" class="tab-btn" data-tab="products">Products</button>
+        <button type="button" class="tab-btn" data-tab="categories">Categories</button>
+        <button type="button" class="tab-btn" data-tab="customers">Customers</button>
+        <button type="button" class="tab-btn" data-tab="orders">Orders</button>
+        <button type="button" class="tab-btn" data-tab="messages">Messages & Security</button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="tab-section active" id="tab-overview">
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="panel">
+            <div class="panel-head"><h2>Recent Orders</h2></div>
+            <div class="table-wrap" id="recentOrdersWrap"></div>
+        </div>
+        <div class="panel">
+            <div class="panel-head"><h2>Low Stock Alerts (5 or fewer)</h2></div>
+            <div class="table-wrap" id="lowStockWrap"></div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="tab-section" id="tab-products">
+        <div class="panel">
+            <div class="panel-head">
+                <h2 id="productFormTitle">Add New Product</h2>
+                <button type="button" class="btn btn-sm" id="resetProductBtn" style="display:none;">Cancel Edit</button>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="prodId">
+                <div class="form-grid">
+                    <div>
+                        <label for="prodName">Product Name</label>
+                        <input type="text" id="prodName" required>
+                    </div>
+                    <div>
+                        <label for="prodCategory">Category</label>
+                        <select id="prodCategory" required></select>
+                    </div>
+                    <div>
+                        <label for="prodPrice">Price (KSh)</label>
+                        <input type="number" id="prodPrice" min="0" required>
+                    </div>
+                    <div>
+                        <label for="prodStock">Stock Quantity</label>
+                        <input type="number" id="prodStock" min="0" value="15" required>
+                    </div>
+                    <div>
+                        <label for="prodSizes">Sizes (comma-separated)</label>
+                        <input type="text" id="prodSizes" value="Small, Medium, Large, XL" required>
+                    </div>
+                    <div>
+                        <label for="prodImage">Image URL (or upload below)</label>
+                        <input type="text" id="prodImage" placeholder="https://... or /uploads/..." required>
+                    </div>
+                </div>
+                <div class="form-grid" style="margin-top:8px;">
+                    <div>
+                        <label for="prodUpload">Upload Image (JPEG, PNG, WebP up to 2MB)</label>
+                        <input type="file" id="prodUpload" accept="image/jpeg,image/png,image/webp">
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;padding-top:26px;">
+                        <input type="checkbox" id="prodFeatured" style="width:auto;">
+                        <label for="prodFeatured" style="margin:0;">Featured on homepage</label>
+                    </div>
+                </div>
+                <label for="prodDesc">Description</label>
+                <textarea id="prodDesc" required></textarea>
+                <button type="submit" class="btn" style="margin-top:14px;" id="saveProductBtn">SAVE PRODUCT</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head"><h2>All Products</h2></div>
+            <div class="table-wrap" id="productsTableWrap"></div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="tab-section" id="tab-categories">
+        <div class="panel">
+            <div class="panel-head">
+                <h2 id="catFormTitle">Add Category</h2>
+                <button type="button" class="btn btn-sm" id="resetCatBtn" style="display:none;">Cancel Edit</button>
+            </div>
+            <form id="categoryForm">
+                <input type="hidden" id="catId">
+                <div class="form-grid">
+                    <div>
+                        <label for="catName">Category Name</label>
+                        <input type="text" id="catName" required>
+                    </div>
+                    <div>
+                        <label for="catSlug">Slug (optional, auto-generated)</label>
+                        <input type="text" id="catSlug" placeholder="e.g. footwear">
+                    </div>
+                    <div>
+                        <label for="catImage">Category Image URL</label>
+                        <input type="text" id="catImage" placeholder="https://..." required>
+                    </div>
+                </div>
+                <label for="catDesc">Description</label>
+                <textarea id="catDesc" required></textarea>
+                <button type="submit" class="btn" style="margin-top:14px;">SAVE CATEGORY</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head"><h2>All Categories</h2></div>
+            <div class="table-wrap" id="categoriesTableWrap"></div>
+        </div>
+    </section>
+
+    <!-- CUSTOMERS -->
+    <section class="tab-section" id="tab-customers">
+        <div class="panel">
+            <div class="panel-head"><h2>Registered Customers</h2></div>
+            <p class="subtext">Passwords and password hashes are strictly hidden for customer privacy.</p>
+            <div class="table-wrap" id="customersTableWrap"></div>
+        </div>
+        <div class="panel" id="customerOrdersPanel" style="display:none;">
+            <div class="panel-head">
+                <h2 id="customerOrdersTitle">Customer Order History</h2>
+                <button type="button" class="btn btn-sm" onclick="document.getElementById('customerOrdersPanel').style.display='none'">Close</button>
+            </div>
+            <div class="table-wrap" id="customerOrdersWrap"></div>
+        </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section class="tab-section" id="tab-orders">
+        <div class="panel">
+            <div class="panel-head"><h2>Order Management</h2></div>
+            <p class="subtext">Only mark payment as <strong>Paid</strong> after entering a verified M-Pesa receipt/transaction code.</p>
+            <div class="table-wrap" id="ordersTableWrap"></div>
+        </div>
+    </section>
+
+    <!-- MESSAGES & SECURITY -->
+    <section class="tab-section" id="tab-messages">
+        <div class="panel">
+            <div class="panel-head"><h2>Customer Contact Messages</h2></div>
+            <div class="table-wrap" id="messagesTableWrap"></div>
+        </div>
+        <div class="panel" id="changePwPanel">
+            <div class="panel-head"><h2>Change Administrator Password</h2></div>
+            <form id="changePasswordForm" style="max-width:440px;">
+                <label for="curPw">Current Password</label>
+                <input type="password" id="curPw" required>
+                <label for="newPw">New Password (min 8 characters)</label>
+                <input type="password" id="newPw" minlength="8" required>
+                <label for="confPw">Confirm New Password</label>
+                <input type="password" id="confPw" minlength="8" required>
+                <button type="submit" class="btn" style="margin-top:16px;">UPDATE ADMIN PASSWORD</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Nelly Wear Administration | Nakuru, Kenya</p>
+</footer>
+
+<script>
+(function () {
+  let csrfToken = "";
+  let categoriesCache = [];
+  let productsCache = [];
+
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function showBox(id, text, isError) {
+    const el = document.getElementById(id);
+    el.className = "msg-box " + (isError ? "msg-error" : "msg-ok");
+    el.textContent = text;
+    el.style.display = "block";
+    if (!isError) {
+      setTimeout(function () { el.style.display = "none"; }, 4000);
+    }
+  }
+
+  async function api(url, options) {
+    const opts = Object.assign({ credentials: "same-origin" }, options || {});
+    opts.headers = Object.assign(
+      {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": csrfToken,
+        "X-Requested-With": "XMLHttpRequest",
+      },
+      opts.headers || {}
+    );
+    const res = await fetch(url, opts);
+    const data = await res.json().catch(function () { return {}; });
+    if (!res.ok) {
+      throw new Error(data.error || "Request failed (" + res.status + ")");
+    }
+    return data;
+  }
+
+  async function init() {
+    const status = await api("/api/admin/status", { method: "GET", headers: {} });
+    csrfToken = status.csrfToken || "";
+
+    if (status.admin) {
+      csrfToken = status.admin.csrfToken || csrfToken;
+      enterDashboard(status.admin, status.hasEnvPasscode);
+      return;
+    }
+
+    document.getElementById("authSection").style.display = "block";
+    document.getElementById("dashboardSection").style.display = "none";
+    document.getElementById("adminLogoutBtn").style.display = "none";
+    document.getElementById("adminIdentity").textContent = "";
+
+    if (!status.configured) {
+      document.getElementById("setupFormWrap").style.display = "block";
+      document.getElementById("loginFormWrap").style.display = "none";
+    } else {
+      document.getElementById("setupFormWrap").style.display = "none";
+      document.getElementById("loginFormWrap").style.display = "block";
+      if (status.hasEnvPasscode) {
+        document.getElementById("identifierGroup").style.display = "none";
+        document.getElementById("loginSubtext").textContent =
+          "Enter the configured administrator passcode (ADMIN_PASSCODE) to sign in.";
+      } else {
+        document.getElementById("identifierGroup").style.display = "block";
+      }
+    }
+  }
+
+  function enterDashboard(admin, hasEnvPasscode) {
+    document.getElementById("authSection").style.display = "none";
+    document.getElementById("dashboardSection").style.display = "block";
+    document.getElementById("adminLogoutBtn").style.display = "inline-block";
+    document.getElementById("adminIdentity").textContent = "Signed in as " + admin.name;
+    if (hasEnvPasscode) {
+      document.getElementById("changePwPanel").style.display = "none";
+    }
+    loadAllData();
+  }
+
+  async function loadAllData() {
+    await Promise.all([
+      loadOverview(),
+      loadCategories(),
+      loadProducts(),
+      loadCustomers(),
+      loadOrders(),
+      loadMessages(),
+    ]);
+  }
+
+  async function loadOverview() {
+    const d = await api("/api/admin/overview", { method: "GET" });
+    document.getElementById("statsGrid").innerHTML = `
+      <div class="stat-card"><div class="stat-label">Total Products</div><div class="stat-value">${d.totalProducts}</div></div>
+      <div class="stat-card"><div class="stat-label">Total Customers</div><div class="stat-value">${d.totalCustomers}</div></div>
+      <div class="stat-card"><div class="stat-label">Total Orders</div><div class="stat-value">${d.totalOrders}</div></div>
+      <div class="stat-card"><div class="stat-label">Pending Orders</div><div class="stat-value">${d.pendingOrders}</div></div>
+      <div class="stat-card"><div class="stat-label">Completed Orders</div><div class="stat-value">${d.completedOrders}</div></div>
+      <div class="stat-card"><div class="stat-label">Verified Paid Revenue</div><div class="stat-value">KSh ${Number(d.paidRevenue).toLocaleString()}</div><div class="stat-note">Unpaid/Pending: KSh ${Number(d.unpaidValue).toLocaleString()}</div></div>
+    `;
+
+    document.getElementById("recentOrdersWrap").innerHTML =
+      d.recentOrders.length === 0
+        ? "<p style='color:#777;'>No orders placed yet.</p>"
+        : `<table><thead><tr><th>Order Ref</th><th>Customer</th><th>Total</th><th>Order Status</th><th>Payment</th><th>Date</th></tr></thead><tbody>` +
+          d.recentOrders
+            .map(function (o) {
+              return `<tr>
+                <td><strong>${esc(o.order_ref)}</strong></td>
+                <td>${esc(o.customer_name)}</td>
+                <td>KSh ${Number(o.total_amount).toLocaleString()}</td>
+                <td><span class="badge badge-${esc(o.order_status)}">${esc(o.order_status)}</span></td>
+                <td><span class="badge badge-${esc(o.payment_status)}">${esc(o.payment_status)}</span></td>
+                <td>${esc(o.created_at)}</td>
+              </tr>`;
+            })
+            .join("") +
+          "</tbody></table>";
+
+    document.getElementById("lowStockWrap").innerHTML =
+      d.lowStock.length === 0
+        ? "<p style='color:#1f5c2e;'>All products have healthy stock levels.</p>"
+        : `<table><thead><tr><th>Product</th><th>Remaining Stock</th></tr></thead><tbody>` +
+          d.lowStock
+            .map(function (p) {
+              return `<tr><td>${esc(p.name)}</td><td><span class="badge badge-cancelled">${p.stock} left</span></td></tr>`;
+            })
+            .join("") +
+          "</tbody></table>";
+  }
+
+  async function loadCategories() {
+    categoriesCache = await api("/api/admin/categories", { method: "GET" });
+    const select = document.getElementById("prodCategory");
+    select.innerHTML = categoriesCache
+      .map(function (c) {
+        return `<option value="${c.id}">${esc(c.name)}</option>`;
+      })
+      .join("");
+
+    document.getElementById("categoriesTableWrap").innerHTML =
+      `<table><thead><tr><th>Image</th><th>Name</th><th>Slug</th><th>Products</th><th>Actions</th></tr></thead><tbody>` +
+      categoriesCache
+        .map(function (c) {
+          return `<tr>
+            <td><img class="thumb" src="${esc(c.image_url)}" alt="${esc(c.name)}"></td>
+            <td><strong>${esc(c.name)}</strong><br><span style="color:#777;font-size:12px;">${esc(c.description)}</span></td>
+            <td>${esc(c.slug)}</td>
+            <td>${c.product_count}</td>
+            <td>
+              <button type="button" class="btn btn-sm" onclick="editCategory(${c.id})">Edit</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteCategory(${c.id})">Delete</button>
+            </td>
+          </tr>`;
+        })
+        .join("") +
+      "</tbody></table>";
+  }
+
+  async function loadProducts() {
+    productsCache = await api("/api/admin/products", { method: "GET" });
+    document.getElementById("productsTableWrap").innerHTML =
+      `<table><thead><tr><th>Image</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead><tbody>` +
+      productsCache
+        .map(function (p) {
+          return `<tr>
+            <td><img class="thumb" src="${esc(p.image_url)}" alt="${esc(p.name)}"></td>
+            <td><strong>${esc(p.name)}</strong>${p.featured ? ' <span class="badge badge-paid">Featured</span>' : ""}<br><span style="color:#777;font-size:12px;">Sizes: ${esc((p.sizes || []).join(", "))}</span></td>
+            <td>${esc(p.category_name)}</td>
+            <td>KSh ${Number(p.price).toLocaleString()}</td>
+            <td>${p.stock}</td>
+            <td>
+              <button type="button" class="btn btn-sm" onclick="editProduct(${p.id})">Edit</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteProduct(${p.id})">Delete</button>
+            </td>
+          </tr>`;
+        })
+        .join("") +
+      "</tbody></table>";
+  }
+
+  async function loadCustomers() {
+    const customers = await api("/api/admin/customers", { method: "GET" });
+    document.getElementById("customersTableWrap").innerHTML =
+      customers.length === 0
+        ? "<p style='color:#777;'>No registered customers yet.</p>"
+        : `<table><thead><tr><th>ID</th><th>Full Name</th><th>Email</th><th>Joined</th><th>Orders</th><th>Ordered Value</th><th>History</th></tr></thead><tbody>` +
+          customers
+            .map(function (c) {
+              return `<tr>
+                <td>${c.id}</td>
+                <td><strong>${esc(c.full_name)}</strong></td>
+                <td>${esc(c.email)}</td>
+                <td>${esc(c.created_at)}</td>
+                <td>${c.order_count}</td>
+                <td>KSh ${Number(c.total_ordered).toLocaleString()}</td>
+                <td><button type="button" class="btn btn-sm" onclick="viewCustomerOrders(${c.id})">View Orders</button></td>
+              </tr>`;
+            })
+            .join("") +
+          "</tbody></table>";
+  }
+
+  async function loadOrders() {
+    const orders = await api("/api/admin/orders", { method: "GET" });
+    document.getElementById("ordersTableWrap").innerHTML =
+      orders.length === 0
+        ? "<p style='color:#777;'>No orders yet.</p>"
+        : `<table><thead><tr><th>Order</th><th>Customer & Delivery</th><th>Items</th><th>Total</th><th>Status</th><th>Payment</th><th>Action</th></tr></thead><tbody>` +
+          orders
+            .map(function (o) {
+              const itemsText = (o.items || [])
+                .map(function (it) {
+                  return esc(it.product_name) + " (" + esc(it.size) + ") × " + it.quantity;
+                })
+                .join("<br>");
+              return `<tr>
+                <td><strong>${esc(o.order_ref)}</strong><br><span style="color:#777;font-size:11px;">${esc(o.created_at)}</span></td>
+                <td><strong>${esc(o.customer_name)}</strong><br>${esc(o.phone)}<br><span style="color:#777;font-size:12px;">${esc(o.customer_email)}<br>${esc(o.delivery_location)}</span></td>
+                <td>${itemsText}</td>
+                <td><strong>KSh ${Number(o.total_amount).toLocaleString()}</strong></td>
+                <td>
+                  <select id="ord-status-${o.id}" style="min-width:120px;">
+                    ${["pending", "processing", "shipped", "delivered", "cancelled"]
+                      .map(function (s) {
+                        return `<option value="${s}" ${o.order_status === s ? "selected" : ""}>${s}</option>`;
+                      })
+                      .join("")}
+                  </select>
+                </td>
+                <td>
+                  <div style="font-size:11px;font-weight:600;color:#4b1f32;margin-bottom:4px;">${esc(o.payment_method || "M-Pesa")}</div>
+                  <select id="pay-status-${o.id}" style="min-width:115px;margin-bottom:6px;">
+                    ${["pending", "unverified", "paid", "failed"]
+                      .map(function (s) {
+                        return `<option value="${s}" ${o.payment_status === s ? "selected" : ""}>${s}</option>`;
+                      })
+                      .join("")}
+                  </select>
+                  <input type="text" id="pay-rcpt-${o.id}" value="${esc(o.mpesa_receipt || "")}" placeholder="M-Pesa receipt code" style="font-size:12px;padding:6px 8px;">
+                </td>
+                <td>
+                  <button type="button" class="btn btn-sm btn-gold" onclick="updateOrder(${o.id})">Save</button>
+                </td>
+              </tr>`;
+            })
+            .join("") +
+          "</tbody></table>";
+  }
+
+  async function loadMessages() {
+    const msgs = await api("/api/admin/messages", { method: "GET" });
+    document.getElementById("messagesTableWrap").innerHTML =
+      msgs.length === 0
+        ? "<p style='color:#777;'>No contact messages yet.</p>"
+        : `<table><thead><tr><th>From</th><th>Subject</th><th>Message</th><th>Date</th></tr></thead><tbody>` +
+          msgs
+            .map(function (m) {
+              return `<tr>
+                <td><strong>${esc(m.name)}</strong><br><span style="color:#777;font-size:12px;">${esc(m.email)}</span></td>
+                <td>${esc(m.subject)}</td>
+                <td>${esc(m.message)}</td>
+                <td>${esc(m.created_at)}</td>
+              </tr>`;
+            })
+            .join("") +
+          "</tbody></table>";
+  }
+
+  // Tab switching
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+      document.querySelectorAll(".tab-section").forEach(function (s) { s.classList.remove("active"); });
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // Setup submit
+  document.getElementById("adminSetupForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    try {
+      const data = await api("/api/admin/setup", {
+        method: "POST",
+        body: JSON.stringify({
+          username: document.getElementById("setupUsername").value.trim(),
+          email: document.getElementById("setupEmail").value.trim(),
+          password: document.getElementById("setupPassword").value,
+          confirmPassword: document.getElementById("setupConfirm").value,
+        }),
+      });
+      csrfToken = data.admin.csrfToken;
+      enterDashboard(data.admin, false);
+    } catch (err) {
+      showBox("authMsg", err.message, true);
+    }
+  });
+
+  // Login submit
+  document.getElementById("adminLoginForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    try {
+      const data = await api("/api/admin/login", {
+        method: "POST",
+        body: JSON.stringify({
+          identifier: document.getElementById("loginIdentifier").value.trim(),
+          password: document.getElementById("loginPassword").value,
+        }),
+      });
+      csrfToken = data.admin.csrfToken;
+      const status = await api("/api/admin/status", { method: "GET" });
+      enterDashboard(data.admin, status.hasEnvPasscode);
+    } catch (err) {
+      showBox("authMsg", err.message, true);
+    }
+  });
+
+  // Logout
+  document.getElementById("adminLogoutBtn").addEventListener("click", async function () {
+    await api("/api/admin/logout", { method: "POST", body: "{}" });
+    document.getElementById("loginPassword").value = "";
+    await init();
+  });
+
+  // Image upload
+  document.getElementById("prodUpload").addEventListener("change", function (e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      showBox("dashMsg", "Image must be under 2 MB.", true);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = async function () {
+      try {
+        const res = await api("/api/admin/upload", {
+          method: "POST",
+          body: JSON.stringify({
+            filename: file.name,
+            mimeType: file.type,
+            dataBase64: reader.result,
+          }),
+        });
+        document.getElementById("prodImage").value = res.url;
+        showBox("dashMsg", "Image uploaded successfully.", false);
+      } catch (err) {
+        showBox("dashMsg", err.message, true);
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Product form
+  function resetProductForm() {
+    document.getElementById("prodId").value = "";
+    document.getElementById("productForm").reset();
+    document.getElementById("prodStock").value = "15";
+    document.getElementById("prodSizes").value = "Small, Medium, Large, XL";
+    document.getElementById("productFormTitle").textContent = "Add New Product";
+    document.getElementById("resetProductBtn").style.display = "none";
+  }
+
+  document.getElementById("resetProductBtn").addEventListener("click", resetProductForm);
+
+  document.getElementById("productForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const id = document.getElementById("prodId").value;
+    const payload = {
+      name: document.getElementById("prodName").value.trim(),
+      category_id: Number(document.getElementById("prodCategory").value),
+      price: Number(document.getElementById("prodPrice").value),
+      stock: Number(document.getElementById("prodStock").value),
+      sizes: document.getElementById("prodSizes").value,
+      image_url: document.getElementById("prodImage").value.trim(),
+      description: document.getElementById("prodDesc").value.trim(),
+      featured: document.getElementById("prodFeatured").checked,
+    };
+    try {
+      if (id) {
+        await api("/api/admin/products/" + id, {
+          method: "PUT",
+          body: JSON.stringify(payload),
+        });
+        showBox("dashMsg", "Product updated successfully.", false);
+      } else {
+        await api("/api/admin/products", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        showBox("dashMsg", "Product added successfully.", false);
+      }
+      resetProductForm();
+      await Promise.all([loadProducts(), loadCategories(), loadOverview()]);
+    } catch (err) {
+      showBox("dashMsg", err.message, true);
+    }
+  });
+
+  window.editProduct = function (id) {
+    const p = productsCache.find(function (item) { return item.id === id; });
+    if (!p) return;
+    document.getElementById("prodId").value = p.id;
+    document.getElementById("prodName").value = p.name;
+    document.getElementById("prodCategory").value = p.category_id;
+    document.getElementById("prodPrice").value = p.price;
+    document.getElementById("prodStock").value = p.stock;
+    document.getElementById("prodSizes").value = (p.sizes || []).join(", ");
+    document.getElementById("prodImage").value = p.image_url;
+    document.getElementById("prodDesc").value = p.description;
+    document.getElementById("prodFeatured").checked = Boolean(p.featured);
+    document.getElementById("productFormTitle").textContent = "Edit Product: " + p.name;
+    document.getElementById("resetProductBtn").style.display = "inline-block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.deleteProduct = async function (id) {
+    try {
+      await api("/api/admin/products/" + id, { method: "DELETE", body: "{}" });
+      showBox("dashMsg", "Product deleted.", false);
+      await Promise.all([loadProducts(), loadCategories(), loadOverview()]);
+    } catch (err) {
+      showBox("dashMsg", err.message, true);
+    }
+  };
+
+  // Category form
+  function resetCategoryForm() {
+    document.getElementById("catId").value = "";
+    document.getElementById("categoryForm").reset();
+    document.getElementById("catFormTitle").textContent = "Add Category";
+    document.getElementById("resetCatBtn").style.display = "none";
+    document.getElementById("catSlug").disabled = false;
+  }
+
+  document.getElementById("resetCatBtn").addEventListener("click", resetCategoryForm);
+
+  document.getElementById("categoryForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const id = document.getElementById("catId").value;
+    const payload = {
+      name: document.getElementById("catName").value.trim(),
+      slug: document.getElementById("catSlug").value.trim(),
+      image_url: document.getElementById("catImage").value.trim(),
+      description: document.getElementById("catDesc").value.trim(),
+    };
+    try {
+      if (id) {
+        await api("/api/admin/categories/" + id, {
+          method: "PUT",
+          body: JSON.stringify(payload),
+        });
+        showBox("dashMsg", "Category updated.", false);
+      } else {
+        await api("/api/admin/categories", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        showBox("dashMsg", "Category added.", false);
+      }
+      resetCategoryForm();
+      await loadCategories();
+    } catch (err) {
+      showBox("dashMsg", err.message, true);
+    }
+  });
+
+  window.editCategory = function (id) {
+    const c = categoriesCache.find(function (item) { return item.id === id; });
+    if (!c) return;
+    document.getElementById("catId").value = c.id;
+    document.getElementById("catName").value = c.name;
+    document.getElementById("catSlug").value = c.slug;
+    document.getElementById("catSlug").disabled = true;
+    document.getElementById("catImage").value = c.image_url;
+    document.getElementById("catDesc").value = c.description;
+    document.getElementById("catFormTitle").textContent = "Edit Category: " + c.name;
+    document.getElementById("resetCatBtn").style.display = "inline-block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.deleteCategory = async function (id) {
+    try {
+      await api("/api/admin/categories/" + id, { method: "DELETE", body: "{}" });
+      showBox("dashMsg", "Category deleted.", false);
+      await loadCategories();
+    } catch (err) {
+      showBox("dashMsg", err.message, true);
+    }
+  };
+
+  window.viewCustomerOrders = async function (id) {
+    try {
+      const data = await api("/api/admin/customers/" + id + "/orders", { method: "GET" });
+      const panel = document.getElementById("customerOrdersPanel");
+      document.getElementById("customerOrdersTitle").textContent =
+        "Order History: " + data.customer.full_name;
+      document.getElementById("customerOrdersWrap").innerHTML =
+        data.orders.length === 0
+          ? "<p style='color:#777;'>This customer has not placed any orders yet.</p>"
+          : `<table><thead><tr><th>Order Ref</th><th>Items</th><th>Total</th><th>Status</th><th>Payment</th><th>Date</th></tr></thead><tbody>` +
+            data.orders
+              .map(function (o) {
+                const items = (o.items || [])
+                  .map(function (it) { return esc(it.product_name) + " × " + it.quantity; })
+                  .join(", ");
+                return `<tr>
+                  <td><strong>${esc(o.order_ref)}</strong></td>
+                  <td>${items}</td>
+                  <td>KSh ${Number(o.total_amount).toLocaleString()}</td>
+                  <td><span class="badge badge-${esc(o.order_status)}">${esc(o.order_status)}</span></td>
+                  <td><span class="badge badge-${esc(o.payment_status)}">${esc(o.payment_status)}</span></td>
+                  <td>${esc(o.created_at)}</td>
+                </tr>`;
+              })
+              .join("") +
+            "</tbody></table>";
+      panel.style.display = "block";
+    } catch (err) {
+      showBox("dashMsg", err.message, true);
+    }
+  };
+
+  window.updateOrder = async function (id) {
+    const orderStatus = document.getElementById("ord-status-" + id).value;
+    const paymentStatus = document.getElementById("pay-status-" + id).value;
+    const mpesaReceipt = document.getElementById("pay-rcpt-" + id).value.trim();
+    try {
+      await api("/api/admin/orders/" + id, {
+        method: "PATCH",
+        body: JSON.stringify({
+          order_status: orderStatus,
+          payment_status: paymentStatus,
+          mpesa_receipt: mpesaReceipt,
+        }),
+      });
+      showBox("dashMsg", "Order updated successfully.", false);
+      await Promise.all([loadOrders(), loadOverview(), loadProducts()]);
+    } catch (err) {
+      showBox("dashMsg", err.message, true);
+    }
+  };
+
+  document.getElementById("changePasswordForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    try {
+      const res = await api("/api/admin/change-password", {
+        method: "POST",
+        body: JSON.stringify({
+          currentPassword: document.getElementById("curPw").value,
+          newPassword: document.getElementById("newPw").value,
+          confirmPassword: document.getElementById("confPw").value,
+        }),
+      });
+      document.getElementById("changePasswordForm").reset();
+      showBox("dashMsg", res.message || "Password updated.", false);
+    } catch (err) {
+      showBox("dashMsg", err.message, true);
+    }
+  });
+
+  init().catch(function (err) {
+    showBox("authMsg", err.message || "Could not initialize admin portal.", true);
+  });
+})();
+</script>
+</body>
+</html>

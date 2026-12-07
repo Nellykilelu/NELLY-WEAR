@@ -53,16 +53,16 @@
 <body>
 
 <header>
-    <a href="index.html" class="logo">NELLY WEAR</a>
+    <a href="index.php" class="logo">NELLY WEAR</a>
     <nav>
-        <a href="index.html">Home</a>
+        <a href="index.php">Home</a>
         <a href="shop.html">Shop</a>
         <a href="categories.html">Categories</a>
         <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
         <a href="login.html">Sign In</a>
         <a href="signup.html">Create Account</a>
-        <a href="cart.html">Cart</a>
+        <a href="cart.html">Cart (0)</a>
     </nav>
 </header>
 
@@ -84,7 +84,9 @@
     <section class="contact-form">
         <h2>Send Us a Message</h2>
 
-        <form action="mailto:info@nellywear.com" method="post" enctype="text/plain">
+        <div id="contactStatus" style="display:none;padding:12px 14px;border-radius:5px;margin-bottom:14px;font-size:13px;"></div>
+
+        <form id="contactForm">
             <label for="name">Your Name</label>
             <input type="text" id="name" name="Name" placeholder="Enter your name" required>
 
@@ -97,7 +99,7 @@
             <label for="message">Your Message</label>
             <textarea id="message" name="Message" placeholder="Write your message here..." required></textarea>
 
-            <button type="submit">SEND MESSAGE</button>
+            <button type="submit" id="contactBtn">SEND MESSAGE</button>
         </form>
     </section>
 
@@ -108,5 +110,52 @@
     <p>Nakuru, Kenya</p>
 </footer>
 
+<script src="site-nav.js"></script>
+<script>
+  document.getElementById("contactForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const statusBox = document.getElementById("contactStatus");
+    const btn = document.getElementById("contactBtn");
+    btn.disabled = true;
+    try {
+      const sess = await window.nellyEnsureSession();
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-Token": sess.csrfToken || window.__nellyCsrfToken || "",
+          "X-Requested-With": "XMLHttpRequest",
+        },
+        body: JSON.stringify({
+          name: document.getElementById("name").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          subject: document.getElementById("subject").value.trim(),
+          message: document.getElementById("message").value.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        statusBox.style.background = "#fdecec";
+        statusBox.style.color = "#8f2430";
+        statusBox.textContent = data.error || "Could not send message.";
+        statusBox.style.display = "block";
+      } else {
+        statusBox.style.background = "#edf7ed";
+        statusBox.style.color = "#1f5c2e";
+        statusBox.textContent = data.message || "Message received!";
+        statusBox.style.display = "block";
+        document.getElementById("contactForm").reset();
+      }
+    } catch {
+      statusBox.style.background = "#fdecec";
+      statusBox.style.color = "#8f2430";
+      statusBox.textContent = "Network error sending message.";
+      statusBox.style.display = "block";
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
 </body>
 </html>

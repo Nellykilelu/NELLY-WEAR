@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | Nelly Wear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', Arial, sans-serif; background: #faf8f4; color: #222; }
+        header {
+            background: #171717; padding: 20px 7%;
+            display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 18px;
+        }
+        .logo { color: #d8b77a; font-family: 'Playfair Display', serif; font-size: 27px; font-weight: bold; text-decoration: none; letter-spacing: 2px; }
+        nav { display: flex; gap: 18px; flex-wrap: wrap; }
+        nav a { color: white; text-decoration: none; font-size: 13px; }
+        nav a:hover { color: #d8b77a; }
+        .heading { text-align: center; padding: 50px 20px 25px; }
+        .heading h1 { font-family: 'Playfair Display', serif; font-size: 36px; margin-bottom: 8px; }
+        .heading p { color: #777; font-size: 14px; }
+        .orders-wrap { max-width: 960px; margin: 15px auto 70px; padding: 0 20px; }
+        .order-card {
+            background: #fff; border-radius: 8px; padding: 24px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06); margin-bottom: 20px;
+        }
+        .order-top {
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+            border-bottom: 1px solid #eee; padding-bottom: 14px; margin-bottom: 14px;
+        }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; text-transform: capitalize; }
+        .badge-pending { background: #fff7e8; color: #9b7540; }
+        .badge-processing { background: #e8f1ff; color: #1e4e8c; }
+        .badge-shipped { background: #efe8ff; color: #562b9c; }
+        .badge-delivered, .badge-paid { background: #edf7ed; color: #1f5c2e; }
+        .badge-cancelled, .badge-failed { background: #fdecec; color: #8f2430; }
+        .item-line { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; color: #444; }
+        .order-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #eee; }
+        .btn { display: inline-block; background: #171717; color: #fff; padding: 10px 18px; text-decoration: none; border-radius: 4px; font-size: 13px; }
+        .btn:hover { background: #9b7540; }
+        .empty-box { background: #fff; padding: 40px 25px; border-radius: 8px; text-align: center; box-shadow: 0 3px 15px rgba(0,0,0,0.06); }
+        footer { background: #171717; color: white; text-align: center; padding: 28px 15px; font-size: 12px; line-height: 2; }
+        footer span { color: #d8b77a; }
+        @media(max-width: 600px) {
+            header { justify-content: center; }
+            nav { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.php" class="logo">NELLY WEAR</a>
+    <nav>
+        <a href="index.php">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Sign In</a>
+        <a href="signup.html">Create Account</a>
+        <a href="cart.html">Cart (0)</a>
+    </nav>
+</header>
+
+<section class="heading">
+    <h1>My Orders</h1>
+    <p>Track your Nelly Wear orders and payment status.</p>
+</section>
+
+<main class="orders-wrap" id="ordersList">
+    <div class="empty-box"><p>Loading orders...</p></div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Nelly Wear. All Rights Reserved.</p>
+    <p><span>Style That Speaks For You</span> | Nakuru, Kenya</p>
+</footer>
+
+<script src="site-nav.js"></script>
+<script>
+(async function () {
+  const container = document.getElementById("ordersList");
+  const esc = window.nellyEscapeHtml;
+
+  const session = await window.nellyEnsureSession();
+
+  if (session && session.customer) {
+    try {
+      const res = await fetch("/api/customer/orders", { credentials: "same-origin" });
+      if (res.ok) {
+        const orders = await res.json();
+        if (orders.length === 0) {
+          container.innerHTML = '<div class="empty-box"><h2>No orders yet</h2><p style="margin:12px 0;color:#777;">You have not placed any orders yet.</p><a href="shop.html" class="btn">Start Shopping</a></div>';
+          return;
+        }
+        container.innerHTML = orders.map(function (o) {
+          const itemsHtml = (o.items || []).map(function (it) {
+            return '<div class="item-line"><span>' + esc(it.product_name) + ' (' + esc(it.size) + ') &times; ' + it.quantity + '</span><strong>KSh ' + Number(it.subtotal).toLocaleString() + '</strong></div>';
+          }).join("");
+          return (
+            '<div class="order-card">' +
+            '<div class="order-top">' +
+            '<div><strong>Order ' + esc(o.order_ref) + '</strong><p style="color:#777;font-size:12px;">Placed: ' + esc(o.created_at) + '</p></div>' +
+            '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
+            '<span class="badge badge-' + esc(o.order_status) + '">Order: ' + esc(o.order_status) + '</span>' +
+            '<span class="badge badge-' + esc(o.payment_status) + '">Payment: ' + esc(o.payment_status) + '</span>' +
+            '</div>' +
+            '</div>' +
+            itemsHtml +
+            '<div class="order-footer">' +
+            '<div><span style="color:#777;font-size:13px;">Delivery: ' + esc(o.delivery_location) + '</span><br><strong style="color:#9b7540;font-size:16px;">Total: KSh ' + Number(o.total_amount).toLocaleString() + '</strong></div>' +
+            '<a class="btn" href="payment.html?order=' + encodeURIComponent(o.order_ref) + '&token=' + encodeURIComponent(o.accessToken) + '">View Confirmation</a>' +
+            '</div>' +
+            '</div>'
+          );
+        }).join("");
+        return;
+      }
+    } catch {
+      // fall through
+    }
+  }
+
+  // Check if a recent guest order exists in sessionStorage
+  let recent = null;
+  try {
+    recent = JSON.parse(sessionStorage.getItem("nellyLastOrder"));
+  } catch {
+    recent = null;
+  }
+
+  if (recent && recent.orderRef && recent.accessToken) {
+    container.innerHTML =
+      '<div class="empty-box">' +
+      '<h2>Recent Order</h2>' +
+      '<p style="margin:12px 0;color:#666;">Order reference: <strong>' + esc(recent.orderRef) + '</strong></p>' +
+      '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">' +
+      '<a href="payment.html?order=' + encodeURIComponent(recent.orderRef) + '&token=' + encodeURIComponent(recent.accessToken) + '" class="btn">View Order Status</a>' +
+      '<a href="login.html" class="btn" style="background:#9b7540;">Sign In to See All Orders</a>' +
+      '</div></div>';
+    return;
+  }
+
+  container.innerHTML =
+    '<div class="empty-box">' +
+    '<h2>Sign In to Track Your Orders</h2>' +
+    '<p style="margin:12px 0;color:#777;">Sign in to your customer account to view all past and current orders.</p>' +
+    '<a href="login.html" class="btn">Sign In</a>' +
+    '</div>';
+})();
+</script>
+</body>
+</html>

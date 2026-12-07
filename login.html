@@ -300,17 +300,17 @@
 <body>
 
 <header>
-    <a href="index.html" class="logo">NELLY WEAR</a>
+    <a href="index.php" class="logo">NELLY WEAR</a>
 
     <nav>
-        <a href="index.html">Home</a>
+        <a href="index.php">Home</a>
         <a href="shop.html">Shop</a>
         <a href="categories.html">Categories</a>
         <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
         <a href="login.html">Sign In</a>
         <a href="signup.html">Create Account</a>
-        <a href="cart.html">Cart</a>
+        <a href="cart.html">Cart (0)</a>
     </nav>
 </header>
 
@@ -354,6 +354,10 @@
             and continue shopping with Nelly Wear.
         </p>
 
+        <div id="regSuccessBanner" style="display:none;background:#edf7ed;color:#1f5c2e;padding:12px 14px;border-radius:5px;margin-bottom:18px;font-size:13px;border-left:4px solid #1f5c2e;">
+            Account created successfully! Please sign in with your email and password.
+        </div>
+
         <form action="login.php" method="POST">
 
             <label for="loginEmail">Email Address</label>
@@ -385,7 +389,7 @@
             <a href="signup.html">Create Account</a>
         </p>
 
-        <a href="index.html" class="back-home">← Back to Home</a>
+        <a href="index.php" class="back-home">← Back to Home</a>
 
     </section>
 
@@ -396,5 +400,11 @@
     <p>Nakuru, Kenya</p>
 </footer>
 
+<script src="site-nav.js"></script>
+<script>
+  if (new URLSearchParams(window.location.search).get("registered") === "success") {
+    document.getElementById("regSuccessBanner").style.display = "block";
+  }
+</script>
 </body>
 </html>

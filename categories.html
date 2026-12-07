@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -125,7 +124,14 @@
         .category h2 {
             font-family: 'Playfair Display', serif;
             font-size: 25px;
-            margin: 24px 10px 12px;
+            margin: 24px 10px 6px;
+        }
+
+        .count-badge {
+            font-size: 12px;
+            color: #9b7540;
+            font-weight: 600;
+            margin-bottom: 10px;
         }
 
         .category p {
@@ -196,17 +202,17 @@
 <body>
 
 <header>
-    <a href="index.html" class="logo">NELLY WEAR</a>
+    <a href="index.php" class="logo">NELLY WEAR</a>
 
     <nav>
-        <a href="index.html">Home</a>
+        <a href="index.php">Home</a>
         <a href="shop.html">Shop</a>
         <a href="categories.html">Categories</a>
         <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
         <a href="login.html">Sign In</a>
         <a href="signup.html">Create Account</a>
-        <a href="cart.html">Cart</a>
+        <a href="cart.html">Cart (0)</a>
     </nav>
 </header>
 
@@ -216,62 +222,8 @@
     <p>Fashion inspired by African beauty, culture and modern elegance.</p>
 </section>
 
-<section class="categories">
-
-    <!-- WOMEN'S WEAR -->
-    <div class="category">
-        <div class="image-container">
-            <img
-                src="https://africart.s3.us-east-1.amazonaws.com/products/01KKGJQ7QN7NV3XH9W88M36PWB.jpg"
-                alt="African woman wearing a colourful Ankara dress">
-        </div>
-
-        <h2>Women's Wear</h2>
-
-        <p>
-            Explore beautiful dresses, tops, skirts and modern outfits
-            designed to make every woman feel confident.
-        </p>
-
-        <a href="shop.html?category=women">EXPLORE COLLECTION</a>
-    </div>
-
-    <!-- MEN'S WEAR -->
-    <div class="category">
-        <div class="image-container">
-            <img
-                src="https://flexiafrica.com/cdn/shop/collections/mens-streetwear-912993.png?v=1763957565&width=3840"
-                alt="Man wearing modern African print streetwear">
-        </div>
-
-        <h2>Men's Wear</h2>
-
-        <p>
-            Discover stylish shirts, trousers, jackets and contemporary
-            African-inspired outfits for men.
-        </p>
-
-        <a href="shop.html?category=men">EXPLORE COLLECTION</a>
-    </div>
-
-    <!-- ACCESSORIES -->
-    <div class="category">
-        <div class="image-container">
-            <img
-                src="https://www.luangisa.com/cdn/shop/products/Karungi-Leather-Bag-Model-02-Full-View_700x700.jpg?v=1696793225"
-                alt="African-inspired beaded handbag and accessories">
-        </div>
-
-        <h2>Accessories</h2>
-
-        <p>
-            Complete your look with beautiful handbags, jewellery,
-            beaded accessories and fashionable finishing touches.
-        </p>
-
-        <a href="shop.html?category=accessories">EXPLORE COLLECTION</a>
-    </div>
-
+<section class="categories" id="categoriesGrid">
+    <p style="text-align:center;grid-column:1/-1;color:#777;">Loading categories...</p>
 </section>
 
 <div class="bottom-message">
@@ -283,5 +235,37 @@
     <p><span>Style That Speaks For You</span> | Nakuru, Kenya</p>
 </footer>
 
+<script src="site-nav.js"></script>
+<script>
+(async function () {
+  const grid = document.getElementById("categoriesGrid");
+  const esc = window.nellyEscapeHtml;
+  try {
+    const res = await fetch("/api/categories");
+    const categories = res.ok ? await res.json() : [];
+    if (categories.length === 0) {
+      grid.innerHTML = '<p style="text-align:center;grid-column:1/-1;color:#777;">No categories available yet.</p>';
+      return;
+    }
+    grid.innerHTML = categories
+      .map(function (c) {
+        return (
+          '<div class="category">' +
+          '<div class="image-container">' +
+          '<img src="' + esc(c.image_url) + '" alt="' + esc(c.name) + '">' +
+          "</div>" +
+          "<h2>" + esc(c.name) + "</h2>" +
+          '<div class="count-badge">' + c.product_count + " product(s)</div>" +
+          "<p>" + esc(c.description) + "</p>" +
+          '<a href="shop.html?category=' + encodeURIComponent(c.slug) + '">EXPLORE COLLECTION</a>' +
+          "</div>"
+        );
+      })
+      .join("");
+  } catch {
+    grid.innerHTML = '<p style="text-align:center;grid-column:1/-1;color:#8f2430;">Could not load categories.</p>';
+  }
+})();
+</script>
 </body>
 </html>
