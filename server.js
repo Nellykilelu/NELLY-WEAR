@@ -439,10 +439,7 @@ app.post("/login.php", (req, res) => {
   const password = String(req.body.password ?? "");
 
   if (!email || !password) {
-    return res
-      .status(400)
-      .type("html")
-      .send("Please enter your email and password. <a href='login.html'>Try Again</a>");
+    return res.redirect(303, "/login.html?error=missing");
   }
 
   const customer = db
@@ -462,12 +459,7 @@ app.post("/login.php", (req, res) => {
     return res.redirect("/index.php");
   }
 
-  return res
-    .status(401)
-    .type("html")
-    .send(
-      "<h2>Login Failed</h2><p>Incorrect email or password.</p><a href='login.html'>Try Again</a>"
-    );
+  return res.redirect(303, "/login.html?error=invalid");
 });
 
 app.post("/api/auth/login", verifyCsrf, (req, res) => {
@@ -1074,7 +1066,9 @@ app.post("/api/admin/login", verifyCsrf, (req, res) => {
 
   if (envPasscode) {
     if (!safeCompareStrings(password, envPasscode)) {
-      return res.status(401).json({ error: "Invalid administrator credentials." });
+      return res.status(401).json({
+        error: "Incorrect administrator passcode. Please try again.",
+      });
     }
     const existingAdmin = db
       .prepare("SELECT id, username, email FROM admins ORDER BY id ASC LIMIT 1")
@@ -1107,7 +1101,9 @@ app.post("/api/admin/login", verifyCsrf, (req, res) => {
     .get(identifier, identifier);
 
   if (!admin || !verifyPassword(password, admin.password)) {
-    return res.status(401).json({ error: "Invalid administrator credentials." });
+    return res.status(401).json({
+      error: "Incorrect administrator username/email or password.",
+    });
   }
 
   const { sid, csrfToken } = createSession({
@@ -1672,6 +1668,10 @@ app.use((req, res, next) => {
     return res.status(404).send("Not found");
   }
   return next();
+});
+
+app.get(["/admin", "/admin/"], (_req, res) => {
+  res.redirect("/admin.html");
 });
 
 app.use("/uploads", express.static(UPLOADS_DIR));

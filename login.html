@@ -358,7 +358,9 @@
             Account created successfully! Please sign in with your email and password.
         </div>
 
-        <form action="login.php" method="POST">
+        <div id="loginErrorBanner" style="display:none;background:#fdecec;color:#8f2430;padding:12px 14px;border-radius:5px;margin-bottom:18px;font-size:13px;border-left:4px solid #8f2430;"></div>
+
+        <form id="customerLoginForm" action="login.php" method="POST">
 
             <label for="loginEmail">Email Address</label>
             <input
@@ -380,7 +382,7 @@
                 required
             >
 
-            <button type="submit">SIGN IN TO YOUR ACCOUNT →</button>
+            <button type="submit" id="loginSubmitBtn">SIGN IN TO YOUR ACCOUNT →</button>
 
         </form>
 
@@ -390,6 +392,7 @@
         </p>
 
         <a href="index.php" class="back-home">← Back to Home</a>
+        <a href="admin.html" class="back-home" style="margin-top:8px;color:#9b7540;">Administrator? Sign in to Admin Portal →</a>
 
     </section>
 
@@ -402,9 +405,61 @@
 
 <script src="site-nav.js"></script>
 <script>
-  if (new URLSearchParams(window.location.search).get("registered") === "success") {
-    document.getElementById("regSuccessBanner").style.display = "block";
-  }
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const errBox = document.getElementById("loginErrorBanner");
+    if (params.get("registered") === "success") {
+      document.getElementById("regSuccessBanner").style.display = "block";
+    }
+    if (params.get("error") === "invalid") {
+      errBox.textContent = "Incorrect email or password. Please try again.";
+      errBox.style.display = "block";
+    } else if (params.get("error") === "missing") {
+      errBox.textContent = "Please enter your email address and password.";
+      errBox.style.display = "block";
+    }
+
+    document.getElementById("customerLoginForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      errBox.style.display = "none";
+      const btn = document.getElementById("loginSubmitBtn");
+      const pwInput = document.getElementById("loginPassword");
+      btn.disabled = true;
+      btn.textContent = "SIGNING IN...";
+
+      try {
+        if (!window.__nellyCsrfToken && window.nellyEnsureSession) {
+          await window.nellyEnsureSession();
+        }
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRF-Token": window.__nellyCsrfToken || "",
+            "X-Requested-With": "XMLHttpRequest",
+          },
+          body: JSON.stringify({
+            email: document.getElementById("loginEmail").value.trim(),
+            password: pwInput.value,
+          }),
+        });
+        const data = await res.json().catch(function () { return {}; });
+        if (!res.ok) {
+          throw new Error(data.error || "Incorrect email or password.");
+        }
+        window.location.href = "/index.php";
+      } catch (err) {
+        errBox.textContent = err.message || "Incorrect email or password.";
+        errBox.style.display = "block";
+        pwInput.value = "";
+        pwInput.focus();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "SIGN IN TO YOUR ACCOUNT →";
+      }
+    });
+  })();
 </script>
 </body>
 </html>

@@ -457,16 +457,54 @@
 
     <script src="site-nav.js"></script>
     <script>
-      document.getElementById("signupForm").addEventListener("submit", function (e) {
+      document.getElementById("signupForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const fullname = document.getElementById("fullname").value.trim();
+        const email = document.getElementById("email").value.trim();
         const pw = document.getElementById("password").value;
         const cpw = document.getElementById("confirmPassword").value;
         const errBox = document.getElementById("signupError");
+        const btn = this.querySelector('button[type="submit"]');
+
         if (pw !== cpw) {
-          e.preventDefault();
           errBox.textContent = "Your passwords do not match.";
           errBox.style.display = "block";
-        } else {
-          errBox.style.display = "none";
+          return;
+        }
+        errBox.style.display = "none";
+        btn.disabled = true;
+        btn.textContent = "CREATING ACCOUNT...";
+
+        try {
+          if (!window.__nellyCsrfToken && window.nellyEnsureSession) {
+            await window.nellyEnsureSession();
+          }
+          const res = await fetch("/api/auth/signup", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRF-Token": window.__nellyCsrfToken || "",
+              "X-Requested-With": "XMLHttpRequest",
+            },
+            body: JSON.stringify({
+              fullname,
+              email,
+              password: pw,
+              confirmPassword: cpw,
+            }),
+          });
+          const data = await res.json().catch(function () { return {}; });
+          if (!res.ok) {
+            throw new Error(data.error || "Could not create account.");
+          }
+          window.location.href = "/login.html?registered=success";
+        } catch (err) {
+          errBox.textContent = err.message || "Could not create account.";
+          errBox.style.display = "block";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "CREATE MY ACCOUNT →";
         }
       });
     </script>

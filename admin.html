@@ -104,7 +104,7 @@
         <div id="setupFormWrap" style="display:none;">
             <h2>First-Run Admin Setup</h2>
             <p class="subtext">Create your Nelly Wear administrator account. Once created, this setup locks automatically.</p>
-            <form id="adminSetupForm">
+            <form id="adminSetupForm" action="javascript:void(0)">
                 <label for="setupUsername">Username</label>
                 <input type="text" id="setupUsername" placeholder="e.g. nelly_admin" required>
 
@@ -117,7 +117,7 @@
                 <label for="setupConfirm">Confirm Password</label>
                 <input type="password" id="setupConfirm" minlength="8" required>
 
-                <button type="submit" class="btn" style="width:100%;margin-top:18px;">CREATE ADMIN ACCOUNT</button>
+                <button type="submit" id="adminSetupBtn" class="btn" style="width:100%;margin-top:18px;">CREATE ADMIN ACCOUNT</button>
             </form>
         </div>
 
@@ -125,16 +125,19 @@
         <div id="loginFormWrap" style="display:none;">
             <h1>Administrator Sign In</h1>
             <p class="subtext" id="loginSubtext">Sign in with your administrator credentials to manage products, categories, customers, and orders.</p>
-            <form id="adminLoginForm">
+            <form id="adminLoginForm" action="javascript:void(0)">
                 <div id="identifierGroup">
                     <label for="loginIdentifier">Username or Email</label>
-                    <input type="text" id="loginIdentifier" placeholder="Enter admin username or email">
+                    <input type="text" id="loginIdentifier" placeholder="Enter admin username or email" autocomplete="username">
                 </div>
 
                 <label for="loginPassword">Password / Passcode</label>
-                <input type="password" id="loginPassword" placeholder="Enter administrator password" required>
+                <div style="position:relative;">
+                    <input type="password" id="loginPassword" placeholder="Enter administrator password" autocomplete="current-password" required style="padding-right:70px;">
+                    <button type="button" id="toggleAdminPw" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:none;color:#9b7540;font-size:12px;font-weight:600;cursor:pointer;padding:4px 6px;">Show</button>
+                </div>
 
-                <button type="submit" class="btn" style="width:100%;margin-top:18px;">SIGN IN TO DASHBOARD</button>
+                <button type="submit" id="adminLoginBtn" class="btn" style="width:100%;margin-top:18px;">SIGN IN TO DASHBOARD</button>
             </form>
         </div>
     </div>
@@ -345,7 +348,9 @@
     const res = await fetch(url, opts);
     const data = await res.json().catch(function () { return {}; });
     if (!res.ok) {
-      throw new Error(data.error || "Request failed (" + res.status + ")");
+      const err = new Error(data.error || "Request failed (" + res.status + ")");
+      err.status = res.status;
+      throw err;
     }
     return data;
   }
@@ -377,30 +382,35 @@
           "Enter the configured administrator passcode (ADMIN_PASSCODE) to sign in.";
       } else {
         document.getElementById("identifierGroup").style.display = "block";
+        document.getElementById("loginSubtext").textContent =
+          "Sign in with your administrator credentials to manage products, categories, customers, and orders.";
       }
     }
   }
 
   function enterDashboard(admin, hasEnvPasscode) {
+    document.getElementById("authMsg").style.display = "none";
     document.getElementById("authSection").style.display = "none";
     document.getElementById("dashboardSection").style.display = "block";
     document.getElementById("adminLogoutBtn").style.display = "inline-block";
     document.getElementById("adminIdentity").textContent = "Signed in as " + admin.name;
-    if (hasEnvPasscode) {
-      document.getElementById("changePwPanel").style.display = "none";
-    }
+    document.getElementById("changePwPanel").style.display = hasEnvPasscode ? "none" : "block";
     loadAllData();
   }
 
   async function loadAllData() {
-    await Promise.all([
-      loadOverview(),
-      loadCategories(),
-      loadProducts(),
-      loadCustomers(),
-      loadOrders(),
-      loadMessages(),
-    ]);
+    try {
+      await Promise.all([
+        loadOverview(),
+        loadCategories(),
+        loadProducts(),
+        loadCustomers(),
+        loadOrders(),
+        loadMessages(),
+      ]);
+    } catch (err) {
+      showBox("dashMsg", err.message || "Could not load dashboard data.", true);
+    }
   }
 
   async function loadOverview() {
@@ -592,9 +602,20 @@
     });
   });
 
+  // Show/hide password toggle
+  document.getElementById("toggleAdminPw").addEventListener("click", function () {
+    const pwInput = document.getElementById("loginPassword");
+    const show = pwInput.type === "password";
+    pwInput.type = show ? "text" : "password";
+    this.textContent = show ? "Hide" : "Show";
+  });
+
   // Setup submit
   document.getElementById("adminSetupForm").addEventListener("submit", async function (e) {
     e.preventDefault();
+    const btn = document.getElementById("adminSetupBtn");
+    btn.disabled = true;
+    btn.textContent = "CREATING ACCOUNT...";
     try {
       const data = await api("/api/admin/setup", {
         method: "POST",
@@ -609,33 +630,75 @@
       enterDashboard(data.admin, false);
     } catch (err) {
       showBox("authMsg", err.message, true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "CREATE ADMIN ACCOUNT";
     }
   });
 
   // Login submit
   document.getElementById("adminLoginForm").addEventListener("submit", async function (e) {
     e.preventDefault();
+    const btn = document.getElementById("adminLoginBtn");
+    const pwInput = document.getElementById("loginPassword");
+    const identifier = document.getElementById("loginIdentifier").value.trim();
+    const password = pwInput.value;
+
+    btn.disabled = true;
+    btn.textContent = "SIGNING IN...";
+    document.getElementById("authMsg").style.display = "none";
+
     try {
-      const data = await api("/api/admin/login", {
-        method: "POST",
-        body: JSON.stringify({
-          identifier: document.getElementById("loginIdentifier").value.trim(),
-          password: document.getElementById("loginPassword").value,
-        }),
-      });
+      if (!csrfToken) {
+        const s = await api("/api/admin/status", { method: "GET", headers: {} });
+        csrfToken = s.csrfToken || "";
+      }
+
+      let data;
+      try {
+        data = await api("/api/admin/login", {
+          method: "POST",
+          body: JSON.stringify({ identifier, password }),
+        });
+      } catch (firstErr) {
+        if (firstErr.status === 403) {
+          const refreshed = await api("/api/admin/status", { method: "GET", headers: {} });
+          csrfToken = refreshed.csrfToken || "";
+          data = await api("/api/admin/login", {
+            method: "POST",
+            body: JSON.stringify({ identifier, password }),
+          });
+        } else {
+          throw firstErr;
+        }
+      }
+
       csrfToken = data.admin.csrfToken;
+      pwInput.value = "";
       const status = await api("/api/admin/status", { method: "GET" });
       enterDashboard(data.admin, status.hasEnvPasscode);
     } catch (err) {
-      showBox("authMsg", err.message, true);
+      showBox("authMsg", err.message || "Incorrect administrator password. Please try again.", true);
+      pwInput.value = "";
+      pwInput.focus();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "SIGN IN TO DASHBOARD";
     }
   });
 
   // Logout
   document.getElementById("adminLogoutBtn").addEventListener("click", async function () {
-    await api("/api/admin/logout", { method: "POST", body: "{}" });
-    document.getElementById("loginPassword").value = "";
-    await init();
+    try {
+      await api("/api/admin/logout", { method: "POST", body: "{}" });
+    } catch {
+      // ignore if session already expired
+    } finally {
+      document.getElementById("loginPassword").value = "";
+      await init().catch(function (err) {
+        showBox("authMsg", err.message || "Could not refresh login form.", true);
+      });
+    }
   });
 
   // Image upload
