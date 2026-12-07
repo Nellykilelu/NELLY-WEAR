@@ -8,7 +8,8 @@ An online clothing store for **Nelly Wear**, a fashion business in Nakuru, Kenya
 | **Institution** | Kabarak University, Department of Computer Science |
 | **Author** | Nelly Naisula (DIT/N/3143/09/25) |
 | **Supervisor** | Mr. Victor Rotich |
-| **Status** | Customer accounts, catalogue, category filter, cart and checkout built and tested locally; order storage, administrator pages and M-Pesa connection pending |
+| **Live Website** | https://ais-pre-3a5dxm3s2jwjz77fgi4u37-34722788103.europe-west2.run.app |
+| **Status** | Customer accounts, catalogue, category filter, cart, checkout, order tracking, Pay on Delivery / manual M-Pesa confirmation, and admin dashboard active |
 
 ---
 
