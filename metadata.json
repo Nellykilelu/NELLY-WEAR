@@ -1,4 +1,8 @@
 {
   "name": "Nelly Wear",
-  "description": "African-inspired fashion e-commerce storefront for Nelly Wear (Nakuru, Kenya) migrated from PHP/MySQL to Node.js and Express."
+  "description": "African-inspired fashion e-commerce storefront for Nelly Wear (Nakuru, Kenya) migrated from PHP/MySQL to Node.js and Express.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
